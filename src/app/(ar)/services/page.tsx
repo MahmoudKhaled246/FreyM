@@ -14,8 +14,8 @@ export default function ServicesPage() {
         image="/images/field/construction-crew.webp"
         eyebrow={localize("ما نقدمه لعملائنا", "What we deliver")}
         title={localize(
-          "حلول هندسية متكاملة",
-          "Integrated engineering solutions",
+          "خدمات المقاولات والهندسة في مصر",
+          "Construction and engineering services in Egypt",
         )}
         body={localize(
           "نحن في مجموعة فري إم نجمع بين الخبرة العريقة والتقنيات الحديثة لتقديم خدمات تشمل التشييد، الصيانة، التوريدات، والتصميم المعماري بأعلى معايير الدقة.",

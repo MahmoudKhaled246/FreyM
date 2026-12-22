@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { PreferencesProvider } from "@/components/preferences";
 import { ScrollToTop } from "@/components/scroll-to-top";
-import { absoluteUrl, isIndexableDeployment, siteConfig } from "@/lib/seo";
+import { isIndexableDeployment, siteConfig } from "@/lib/seo";
 import { type Language } from "@/lib/locale";
 import "@/app/globals.css";
 
@@ -37,59 +37,6 @@ export const siteMetadata: Metadata = {
   category: "construction and engineering",
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": absoluteUrl("/#website"),
-      url: absoluteUrl("/"),
-      name: siteConfig.name,
-      alternateName: [
-        "FreyM",
-        "Frey M",
-        siteConfig.fullName,
-        siteConfig.arabicName,
-        "فري ام",
-      ],
-      inLanguage: ["ar-EG", "en"],
-    },
-    {
-      "@type": "Organization",
-      "@id": absoluteUrl("/#organization"),
-      name: siteConfig.name,
-      legalName: siteConfig.fullName,
-      alternateName: ["FreyM", "Frey M", siteConfig.arabicName, "فري ام"],
-      url: absoluteUrl("/"),
-      description: siteConfig.description,
-      email: siteConfig.email,
-      telephone: siteConfig.phone,
-      logo: {
-        "@type": "ImageObject",
-        url: absoluteUrl("/images/brand/frey-m-logo-adaptive.png"),
-        contentUrl: absoluteUrl("/images/brand/frey-m-logo-adaptive.png"),
-        width: 1254,
-        height: 1254,
-      },
-      image: absoluteUrl("/images/field/foundation-site-a.webp"),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "شارع مسجد الأبرار",
-        addressLocality: "بركة السبع",
-        addressRegion: "المنوفية",
-        addressCountry: "EG",
-      },
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: siteConfig.phone,
-        email: siteConfig.email,
-        contactType: "customer service",
-        availableLanguage: ["Arabic", "English"],
-      },
-    },
-  ],
-};
-
 const preferenceScript = `(() => {
   try {
     const root = document.documentElement;
@@ -120,12 +67,6 @@ export function SiteLayout({
           as="font"
           type="font/woff2"
           crossOrigin="anonymous"
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-          }}
         />
         <script dangerouslySetInnerHTML={{ __html: preferenceScript }} />
       </head>

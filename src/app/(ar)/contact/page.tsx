@@ -1,12 +1,13 @@
-import { Clock3, Mail, MapPin, Phone } from "lucide-react";
+import { Clock3, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { ContactMap } from "@/components/contact-map";
 import { FAQ } from "@/components/faq";
 import { PartnersMarquee } from "@/components/partners-marquee";
 import { Reveal } from "@/components/reveal";
 import { T } from "@/components/preferences";
 import { PageHero, SectionHeading } from "@/components/ui";
 import { common, localize } from "@/lib/content";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, siteConfig } from "@/lib/seo";
 
 export const metadata = createPageMetadata("/contact");
 
@@ -35,9 +36,12 @@ export default function ContactPage() {
             <h3>
               <T value={localize("المقر الرئيسي", "Head office")} />
             </h3>
-            <p>
-              <T value={common.address} />
-            </p>
+            {common.mapsUrl ? (
+              <a className="contact-address-link" href={common.mapsUrl} target="_blank" rel="noopener noreferrer">
+                <T value={common.address} />
+                <ExternalLink size={15} aria-hidden="true" />
+              </a>
+            ) : <p><T value={common.address} /></p>}
           </Reveal>
           <Reveal className="contact-card" delay={70}>
             <div className="icon-tile">
@@ -128,7 +132,7 @@ export default function ContactPage() {
             <div className="social-links">
               <a
                 className="social-link social-facebook"
-                href="https://www.facebook.com/p/FREY-M-Company-Group-61577563187413/"
+                href={siteConfig.facebookUrl}
                 aria-label="Facebook"
                 title="Facebook"
               >
@@ -150,6 +154,11 @@ export default function ContactPage() {
           </Reveal>
         </div>
       </section>
+      {(common.mapsUrl || common.mapsEmbedUrl) && <section className="section">
+        <div className="container">
+          <ContactMap />
+        </div>
+      </section>}
       <section className="section">
         <div className="container">
           <SectionHeading

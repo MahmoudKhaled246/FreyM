@@ -1,5 +1,5 @@
 import { LocalizedLink as Link } from "@/components/localized-link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { T } from "@/components/preferences";
 import { common, localize, services } from "@/lib/content";
@@ -38,9 +38,9 @@ export function Footer() {
             <T value={localize("الخدمات", "Services")} />
           </h3>
           <ul>
-            {services.slice(0, 4).map((service) => (
+            {services.map((service) => (
               <li key={service.slug}>
-                <Link href={`/services#${service.slug}`}>
+                <Link href={`/services/${service.slug}`}>
                   <T value={service.title} />
                 </Link>
               </li>
@@ -54,7 +54,11 @@ export function Footer() {
           <ul className="contact-list">
             <li>
               <MapPin size={17} />
-              <T value={common.address} />
+              {common.mapsUrl ? (
+                <a className="footer-map-link" href={common.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  <T value={common.address} /><ExternalLink size={12} aria-hidden="true" />
+                </a>
+              ) : <T value={common.address} />}
             </li>
             <li>
               <Phone size={17} />

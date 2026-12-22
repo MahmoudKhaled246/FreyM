@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { LocalizedImage } from "@/components/localized-image";
 import { LocalizedLink as Link } from "@/components/localized-link";
 import { ArrowUpLeft, BriefcaseBusiness, Building2, Droplets, HeartHandshake, Leaf, PackageOpen, Palette, ShieldCheck, Stethoscope, Wrench, Zap, type LucideIcon } from "lucide-react";
@@ -63,9 +62,12 @@ export function ServiceCard({ service, visual = false, index = 0 }: { service: S
         <h3><T value={service.title} /></h3>
         <p><T value={service.description} /></p>
         {!visual && <ul>{service.features.map((item) => <li key={item.ar}><ShieldCheck size={15} /><T value={item} /></li>)}</ul>}
-        <TextLink href={visual ? `/services#${service.slug}` : `/contact?service=${service.slug}#contact-form`}>
-          <T value={visual ? common.discoverMore : { ar: "استفسر عن الخدمة", en: "Enquire about this service" }} />
+        <TextLink href={`/services/${service.slug}`}>
+          <T value={{ ar: `تفاصيل ${service.title.ar}`, en: `Explore ${service.title.en.toLowerCase()}` }} />
         </TextLink>
+        {!visual && <TextLink href={`/contact?service=${service.slug}#contact-form`} label={{ ar: `استفسر عن ${service.title.ar}`, en: `Enquire about ${service.title.en}` }}>
+          <T value={{ ar: "استفسر عن الخدمة", en: "Enquire about this service" }} />
+        </TextLink>}
       </div>
     </Reveal>
   );
@@ -78,7 +80,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
     <Reveal className="project-card" delay={Math.min(index, 2) * 70}>
       <div className="card-image">
         {project.image ? (
-          <Image src={project.image} alt="" fill quality={90} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+          <LocalizedImage src={project.image} alt={project.image.startsWith("/images/illustrations/") ? { ar: `صورة توضيحية: ${project.title.ar}`, en: `Illustration: ${project.title.en}` } : project.title} fill quality={90} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" />
         ) : (
           <VisualPlaceholder icon={Icon} label={project.tag} />
         )}
@@ -90,7 +92,7 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
         <span className="project-location"><T value={project.location} /></span>
         <h3><T value={project.title} /></h3>
         <p><T value={project.description} /></p>
-        <TextLink href={href}><T value={common.viewProject} /></TextLink>
+        <TextLink href={href} label={project.title}><T value={common.viewProject} /></TextLink>
       </div>
     </Reveal>
   );
@@ -111,7 +113,7 @@ export function NewsCard({ item, index = 0 }: { item: NewsItem; index?: number }
         <span className="news-tag"><T value={item.tag} /></span>
         <h3><T value={item.title} /></h3>
         <p><T value={item.description} /></p>
-        <Link className="news-link" href={href}>
+        <Link className="news-link" href={href} label={item.title}>
           <T value={{ ar: "اقرأ التفاصيل", en: "Read more" }} />
           <ArrowUpLeft size={17} />
         </Link>
@@ -144,7 +146,11 @@ export function CompanyCard({ company, index = 0 }: { company: Company; index?: 
       <h3><T value={company.title} /></h3>
       <p><T value={company.body} /></p>
       <div className="company-divider" />
-      <ul><li><T value={{ ar: "حلول هندسية متكاملة", en: "Integrated engineering solutions" }} /></li><li><T value={{ ar: "إدارة تنفيذ احترافية", en: "Professional delivery management" }} /></li></ul>
+      <ul>
+        {company.highlights.map((highlight) => (
+          <li key={highlight.en}><T value={highlight} /></li>
+        ))}
+      </ul>
     </Reveal>
   );
 }

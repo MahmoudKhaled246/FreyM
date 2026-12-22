@@ -1,11 +1,12 @@
 import { LocalizedLink as Link } from "@/components/localized-link";
 import { Mail, Phone } from "lucide-react";
 import { ProjectCard } from "@/components/cards";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Reveal } from "@/components/reveal";
 import { T } from "@/components/preferences";
 import { Eyebrow, SectionHeading } from "@/components/ui";
 import { common, localize, projects } from "@/lib/content";
-import { createPageMetadata } from "@/lib/seo";
+import { createPageMetadata, siteConfig } from "@/lib/seo";
 
 export const metadata = createPageMetadata("/projects/operating-rooms");
 
@@ -112,6 +113,10 @@ export default function ProjectDetailPage() {
         </Reveal>
         <span className="illustration-label"><T value={localize("صورة توضيحية", "Illustrative image")} /></span>
       </section>
+      <Breadcrumbs siteUrl={siteConfig.url} items={[
+        { href: "/projects", label: localize("المشروعات", "Projects") },
+        { href: "/projects/operating-rooms", label: localize("تأهيل غرف العمليات", "Operating room fit-out") },
+      ]} />
       <section className="section">
         <div className="container detail-layout">
           <Reveal className="detail-main">
@@ -208,6 +213,11 @@ export default function ProjectDetailPage() {
                 </tr>
               </tbody>
             </table>
+            <h3><T value={localize("الخدمات المرتبطة بالمشروع", "Related services")} /></h3>
+            <ul className="related-service-links">
+              <li><Link href="/services/medical"><T value={localize("التجهيزات العامة والطبية", "General & medical fit-outs")} /></Link></li>
+              <li><Link href="/services/construction"><T value={localize("التشييد والمقاولات العامة", "Construction & general contracting")} /></Link></li>
+            </ul>
           </Reveal>
           <Reveal className="project-sidebar">
             <h3>

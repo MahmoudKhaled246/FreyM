@@ -1,15 +1,23 @@
 "use client";
 
 import { ChevronDown, Send } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { T, useLocalized } from "@/components/preferences";
 import { common, localize, services } from "@/lib/content";
+import { isValidContactEmail, normalizeEgyptianMobile } from "@/lib/contact-validation";
 
 type Status = "idle" | "sending" | "sent" | "error" | "busy";
+type ValidatedField = "phone" | "email";
+
+function isValidField(field: ValidatedField, value: string) {
+  return field === "phone" ? Boolean(normalizeEgyptianMobile(value)) : isValidContactEmail(value);
+}
 
 export function ContactForm({ title = true }: { title?: boolean }) {
   const text = useLocalized();
   const [status, setStatus] = useState<Status>("idle");
+  const [fieldErrors, setFieldErrors] = useState({ phone: false, email: false });
+  const errorId = useId();
   const serviceRef = useRef<HTMLSelectElement>(null);
   const submitting = useRef(false);
   const requestId = useRef<{ body: string; id: string } | null>(null);
@@ -21,12 +29,32 @@ export function ContactForm({ title = true }: { title?: boolean }) {
     }
   }, []);
 
+  function checkField(field: ValidatedField, value: string) {
+    setFieldErrors((previous) => ({ ...previous, [field]: !isValidField(field, value) }));
+  }
+
+  function focusField(form: HTMLFormElement, field: ValidatedField) {
+    const input = form.elements.namedItem(field);
+    if (input instanceof HTMLInputElement) input.focus();
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current) return;
 
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
+    const phone = normalizeEgyptianMobile(String(fields.phone ?? ""));
+    const email = String(fields.email ?? "").trim();
+    const errors = { phone: !phone, email: !isValidContactEmail(email) };
+    setFieldErrors(errors);
+    if (!phone || errors.email) {
+      setStatus("idle");
+      focusField(form, errors.phone ? "phone" : "email");
+      return;
+    }
+    fields.phone = phone;
+    fields.email = email;
     const body = JSON.stringify(fields);
     submitting.current = true;
     setStatus("sending");
@@ -47,7 +75,13 @@ export function ContactForm({ title = true }: { title?: boolean }) {
       } else if (response.ok && result.ok === true) {
         form.reset();
         requestId.current = null;
+        setFieldErrors({ phone: false, email: false });
         setStatus("sent");
+      } else if (response.status === 400 && (result.field === "phone" || result.field === "email")) {
+        const field: ValidatedField = result.field;
+        setFieldErrors((previous) => ({ ...previous, [field]: true }));
+        setStatus("idle");
+        focusField(form, field);
       } else {
         setStatus("error");
       }
@@ -63,9 +97,25 @@ export function ContactForm({ title = true }: { title?: boolean }) {
       {title && <h2><T value={localize("طلب استشارة هندسية", "Request an engineering consultation")} /></h2>}
       <div className="form-grid">
         <label><span><T value={localize("الاسم بالكامل", "Full name")} /></span><input name="name" autoComplete="name" required maxLength={100} placeholder={text(localize("أدخل اسمك الكريم", "Your full name"))} /></label>
-        <label><span><T value={localize("رقم الهاتف", "Phone number")} /></span><input name="phone" type="tel" dir="ltr" autoComplete="tel" required maxLength={40} placeholder="01xxxxxxxxx" /></label>
+        <label>
+          <span><T value={localize("رقم الموبايل المصري", "Egyptian mobile number")} /></span>
+          <input name="phone" type="tel" dir="ltr" inputMode="tel" autoComplete="tel" required maxLength={40} placeholder="01xxxxxxxxx"
+            aria-invalid={fieldErrors.phone || undefined} aria-describedby={fieldErrors.phone ? `${errorId}-phone` : undefined}
+            onBlur={(event) => { if (event.currentTarget.value.trim()) checkField("phone", event.currentTarget.value); }}
+            onChange={(event) => { if (fieldErrors.phone) checkField("phone", event.currentTarget.value); }}
+            onInvalid={(event) => checkField("phone", event.currentTarget.value)} />
+          {fieldErrors.phone && <span id={`${errorId}-phone`} className="contact-field-error" role="alert"><T value={localize("أدخل رقم موبايل مصري صحيح يبدأ بـ 010 أو 011 أو 012 أو 015.", "Enter a valid Egyptian mobile number starting with 010, 011, 012 or 015.")} /></span>}
+        </label>
       </div>
-      <label><span><T value={localize("البريد الإلكتروني", "Email address")} /></span><input name="email" type="email" dir="ltr" autoComplete="email" required maxLength={254} placeholder="example@domain.com" /></label>
+      <label>
+        <span><T value={localize("البريد الإلكتروني", "Email address")} /></span>
+        <input name="email" type="email" dir="ltr" autoComplete="email" required maxLength={254} placeholder="example@domain.com"
+          aria-invalid={fieldErrors.email || undefined} aria-describedby={fieldErrors.email ? `${errorId}-email` : undefined}
+          onBlur={(event) => { if (event.currentTarget.value.trim()) checkField("email", event.currentTarget.value); }}
+          onChange={(event) => { if (fieldErrors.email) checkField("email", event.currentTarget.value); }}
+          onInvalid={(event) => checkField("email", event.currentTarget.value)} />
+        {fieldErrors.email && <span id={`${errorId}-email`} className="contact-field-error" role="alert"><T value={localize("أدخل بريدًا إلكترونيًا صحيحًا مثل example@domain.com.", "Enter a valid email address, such as example@domain.com.")} /></span>}
+      </label>
       <label>
         <span><T value={localize("نوع الخدمة المطلوبة", "Required service")} /></span>
         <span className="contact-service-select">

@@ -22,6 +22,13 @@ export default function PrivacyPage() {
           "يحفظ الموقع اختيار المظهر في متصفحك لتطبيقه في الزيارات التالية. يمكنك إزالة هذا التفضيل من إعدادات بيانات الموقع في المتصفح.",
           "The site stores your theme preference in your browser for future visits. You can clear it in your browser's site-data settings.",
         )} /></p>
+        {common.mapsEmbedUrl && <>
+        <h2><T value={localize("خرائط Google", "Google Maps")} /></h2>
+        <p><T value={localize(
+          "تتضمن صفحة التواصل خريطة من Google Maps لعرض عنوان مقر الشركة. عند تحميل الخريطة أو فتحها، قد تعالج Google بيانات الاتصال بالمتصفح وفقًا لسياسة الخصوصية الخاصة بها.",
+          "The contact page embeds a Google Maps view of the company address. When the map loads or is opened, Google may process browser connection data under its own privacy policy.",
+        )} /></p>
+        </>}
         <h2><T value={localize("استفسارات الخصوصية", "Privacy enquiries")} /></h2>
         <p><a href={`mailto:${common.email}`}>{common.email}</a></p>
         <Link className="button button-secondary" href="/contact"><T value={common.contactUs} /></Link>

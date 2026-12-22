@@ -1,11 +1,14 @@
 import { CheckCircle2, MapPin } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ProjectCard } from "@/components/cards";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { LocalizedLink as Link } from "@/components/localized-link";
 import { Reveal } from "@/components/reveal";
 import { T } from "@/components/preferences";
 import { CTA, PageHero, SectionHeading } from "@/components/ui";
-import { localize, projects, type Localized } from "@/lib/content";
-import { createPageMetadata } from "@/lib/seo";
+import { localize, projects, services, type Localized } from "@/lib/content";
+import { createPageMetadata, siteConfig } from "@/lib/seo";
+import { serviceDetails } from "@/lib/service-details";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -81,8 +84,10 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!project) notFound();
 
   const projectScope = scopes[project.category] ?? scopes.construction;
+  const relatedServices = services.filter((service) => serviceDetails[service.slug]?.projectSlugs.includes(project.slug));
   const related = projects
     .filter((item) => item.slug !== project.slug)
+    .sort((a, b) => Number(b.category === project.category) - Number(a.category === project.category))
     .slice(0, 3);
 
   return (
@@ -94,6 +99,10 @@ export default async function ProjectDetailPage({ params }: Props) {
         body={project.description}
         className="project-record-hero"
       />
+      <Breadcrumbs siteUrl={siteConfig.url} items={[
+        { href: "/projects", label: localize("المشروعات", "Projects") },
+        { href: `/projects/${slug}`, label: project.title },
+      ]} />
       <section className="section">
         <div className="container project-record-layout">
           <Reveal className="project-record-main">
@@ -118,6 +127,12 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </div>
               ))}
             </div>
+            {relatedServices.length > 0 && <>
+              <h3><T value={localize("الخدمات المرتبطة بالمشروع", "Related services")} /></h3>
+              <ul className="related-service-links">
+                {relatedServices.map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`}><T value={service.title} /></Link></li>)}
+              </ul>
+            </>}
           </Reveal>
           <Reveal className="project-record-panel">
             <span>

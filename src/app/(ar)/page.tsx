@@ -15,6 +15,7 @@ import {
   ProjectCard,
   ServiceCard,
 } from "@/components/cards";
+import { CompanyStructuredData } from "@/components/company-structured-data";
 import { AnimatedStats } from "@/components/animated-stats";
 import { CEOMessageSection } from "@/components/ceo-message";
 import { ContactForm } from "@/components/contact-form";
@@ -98,6 +99,7 @@ export const metadata = createPageMetadata("/");
 export default function HomePage() {
   return (
     <>
+      <CompanyStructuredData />
       <section className="home-hero">
         <HomeHeroVideo />
         <div className="container home-hero-inner">
@@ -131,8 +133,8 @@ export default function HomePage() {
               <p className="lead">
                 <T
                   value={localize(
-                    "حلول متكاملة في التشييد والهندسة وإدارة المشروعات وأعمال الصيانة والتوريدات العمومية، تجمع بين عراقة الخبرة ودقة المعايير وجودة التنفيذ الاستثنائية.",
-                    "From construction and engineering to maintenance and supply, we deliver integrated projects with clear standards and dependable execution.",
+                    "تقدم مجموعة فري إم حلولًا متكاملة في المقاولات العامة والتشييد وإدارة المشروعات والتجهيزات الطبية والصيانة والتوريدات العمومية في مصر.",
+                    "Frey-M Company Group delivers integrated general contracting, construction, medical fit-outs, project management, maintenance and supplies in Egypt.",
                   )}
                 />
               </p>

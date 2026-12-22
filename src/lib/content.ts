@@ -1,3 +1,5 @@
+import { companyMap } from "./company-location";
+
 export type Localized = {
   ar: string;
   en: string;
@@ -93,6 +95,8 @@ export const common = {
     "المنوفية - بركة السبع - شارع مسجد الأبرار",
     "Berket El Sabaa, Menoufia, Egypt",
   ),
+  mapsUrl: companyMap.link,
+  mapsEmbedUrl: companyMap.embedUrl,
 };
 
 export const services = [
@@ -151,7 +155,7 @@ export const services = [
         "التوريدات الطبية والدوائية",
         "Medical and pharmaceutical supplies",
       ),
-      localize("أنظمة الإمن والطاقة", "Security and power systems"),
+      localize("أنظمة الأمن والطاقة", "Security and power systems"),
       localize("مولدات الديزل والطاقة", "Diesel and power generators"),
     ],
     link: localize("قائمة التوريدات", "Supply catalogue"),
@@ -552,6 +556,10 @@ export const companies = [
       "الذراع المتخصص في أعمال التشييد والبناء والصيانة والاستشارات الهندسية.",
       "The group arm for construction, maintenance and engineering consultancy.",
     ),
+    highlights: [
+      localize("أعمال التشييد والبناء والصيانة", "Construction & facility maintenance"),
+      localize("الاستشارات والإشراف الهندسي", "Engineering consultancy"),
+    ],
   },
   {
     number: "02",
@@ -563,6 +571,10 @@ export const companies = [
       "متخصص في تنفيذ المباني السكنية والتوريدات العمومية وخدمات المؤسسات.",
       "Residential construction, public supply and institutional field services.",
     ),
+    highlights: [
+      localize("تنفيذ المباني السكنية", "Residential building projects"),
+      localize("التوريدات العمومية وخدمات المؤسسات", "General supplies & institutional services"),
+    ],
   },
   {
     number: "03",
@@ -571,28 +583,32 @@ export const companies = [
       "متخصصة في التوريدات والتجهيزات الطبية وصيانة المستشفيات.",
       "Medical supplies, clinical fit-outs and hospital maintenance.",
     ),
+    highlights: [
+      localize("التوريدات والتجهيزات الطبية", "Medical supplies & clinical fit-outs"),
+      localize("صيانة المستشفيات والأجهزة الطبية", "Hospital & medical equipment maintenance"),
+    ],
   },
 ];
 
 export const faqs = [
   {
     q: localize(
-      "ما هو مجال عمل شركة Frey-M Group الرئيسي؟",
-      "What is Frey-M Group's core business?",
+      "ما هي مجموعة فري إم (Frey-M Company Group) وما خدماتها؟",
+      "What is Frey-M Company Group and what services does it provide?",
     ),
     a: localize(
-      "نقدم حلولاً متكاملة في التشييد والصيانة والتجهيزات الطبية والتوريدات والتصميم الداخلي.",
-      "We deliver integrated construction, maintenance, medical fit-out, supply and interior-design solutions.",
+      "مجموعة فري إم هي مجموعة للمقاولات والخدمات الهندسية مقرها في بركة السبع بمحافظة المنوفية، مصر. تشمل خدماتها التشييد والصيانة والتجهيزات الطبية والتوريدات العمومية والتصميم الداخلي واللاندسكيب.",
+      "Frey-M Company Group is a contracting and engineering group based in Berket El Sabaa, Menoufia, Egypt. Its services include construction, maintenance, medical fit-outs, general supplies, interior design and landscaping.",
     ),
   },
   {
     q: localize(
-      "ما هي الكيانات التي تضمها مجموعة فري إم؟",
-      "Which companies make up the group?",
+      "أين يقع المقر الرئيسي لمجموعة فري إم؟",
+      "Where is Frey-M Company Group headquartered?",
     ),
     a: localize(
-      "تضم المجموعة ثلاثة كيانات متخصصة تغطي الأنشطة الهندسية والتنفيذية والطبية.",
-      "Three specialist entities cover the group's engineering, delivery and medical capabilities.",
+      "المقر الرئيسي لمجموعة فري إم في محافظة المنوفية، مركز بركة السبع، شارع مسجد الأبرار. يمكن التواصل مع المجموعة عبر صفحة التواصل بالموقع.",
+      "Frey-M's head office is on Al Abrar Mosque Street in Berket El Sabaa, Menoufia, Egypt. You can reach the group through the website's contact page.",
     ),
   },
   {

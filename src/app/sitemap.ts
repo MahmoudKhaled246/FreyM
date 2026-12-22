@@ -25,6 +25,10 @@ const pages = [
   { path: "/contact", images: ["/images/illustrations/engineering-consultation.webp"] },
   { path: "/privacy", images: [] },
   { path: "/terms", images: [] },
+  ...services.map((service) => ({
+    path: `/services/${service.slug}`,
+    images: service.image ? [service.image] : [],
+  })),
   ...newsItems.map((article) => ({
     path: `/news/${article.slug}`,
     images: [article.image],
@@ -40,6 +44,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap(({ path, images }) =>
     (["ar", "en"] as const).map((language) => ({
       url: absoluteUrl(localizePath(path, language)),
+      alternates: {
+        languages: {
+          ar: absoluteUrl(localizePath(path, "ar")),
+          en: absoluteUrl(localizePath(path, "en")),
+          "x-default": absoluteUrl(localizePath(path, "ar")),
+        },
+      },
       images: images.map((image) => absoluteUrl(image)),
     })),
   );

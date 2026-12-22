@@ -49,7 +49,7 @@ export function HomeHeroVideo() {
       loop
       muted
       playsInline
-      preload="auto"
+      preload="metadata"
       aria-hidden="true"
       tabIndex={-1}
       onLoadedData={() => setReady(true)}

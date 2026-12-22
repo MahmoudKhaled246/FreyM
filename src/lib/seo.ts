@@ -1,24 +1,8 @@
 import type { Metadata } from "next";
-import { newsItems, projects, type Localized } from "@/lib/content";
+import { newsItems, projects, services, type Localized } from "@/lib/content";
 import { localizePath, type Language } from "@/lib/locale";
-
-const PRODUCTION_SITE_URL = "https://www.freymcompanygroup.com";
-
-function resolveSiteUrl() {
-  const configuredUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    process.env.VERCEL_PROJECT_PRODUCTION_URL ??
-    PRODUCTION_SITE_URL;
-  const urlWithProtocol = /^https?:\/\//i.test(configuredUrl)
-    ? configuredUrl
-    : `https://${configuredUrl}`;
-
-  try {
-    return new URL(urlWithProtocol).origin;
-  } catch {
-    return PRODUCTION_SITE_URL;
-  }
-}
+import { serviceDetails } from "@/lib/service-details";
+import { resolveSiteUrl } from "@/lib/site-url";
 
 export const siteConfig = {
   name: "Frey-M",
@@ -29,6 +13,7 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   email: "freymcompanygroup@gmail.com",
   phone: "+201227060667",
+  facebookUrl: "https://www.facebook.com/p/FREY-M-Company-Group-61577563187413/",
 } as const;
 
 export const isIndexableDeployment =
@@ -47,7 +32,7 @@ type PageSeo = {
 
 const pages: Record<string, PageSeo> = {
   "/": {
-    title: { ar: "مجموعة فري إم للمقاولات والهندسة في مصر", en: "Engineering and Contracting in Egypt" },
+    title: { ar: "مجموعة فري إم | مقاولات وهندسة في مصر", en: "Frey-M Company Group | Engineering and Contracting in Egypt" },
     description: { ar: siteConfig.description, en: "Frey-M Company Group delivers construction, facility maintenance, medical fit-out and general supplies for projects in Egypt." },
     image: "/images/field/foundation-site-a.webp",
   },
@@ -100,14 +85,21 @@ const pages: Record<string, PageSeo> = {
 
 export function createPageMetadata(path: string, language: Language = "ar"): Metadata {
   const [, section, slug] = path.split("/");
+  const service = section === "services" ? services.find((item) => item.slug === slug) : undefined;
+  const detail = service && serviceDetails[service.slug];
+  const project = section === "projects" ? projects.find((item) => item.slug === slug) : undefined;
   const entries = section === "news" ? newsItems : section === "projects" ? projects : [];
-  const page = pages[path] ?? entries.find((entry) => entry.slug === slug);
+  const page = pages[path] ?? (service && detail ? { ...detail, image: service.image } : undefined) ?? entries.find((entry) => entry.slug === slug);
   if (!page) return {};
 
   const title = page.title[language];
-  const description = page.description[language];
+  const description = project && !pages[path]
+    ? `${page.description[language]} ${language === "ar" ? "الموقع:" : "Location:"} ${project.location[language]}.`
+    : page.description[language];
   const canonical = absoluteUrl(localizePath(path, language));
-  const socialTitle = `${title} | ${siteConfig.name}`;
+  const socialTitle = path === "/"
+    ? (language === "ar" ? `${title} | Frey-M` : title)
+    : `${title} | ${siteConfig.name}`;
   const image = absoluteUrl(page.image ?? "/images/brand/frey-m-logo-adaptive.png");
   const arabicUrl = absoluteUrl(localizePath(path, "ar"));
 

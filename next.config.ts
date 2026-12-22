@@ -1,20 +1,75 @@
 import type { NextConfig } from "next";
+import { resolveSiteUrl } from "./src/lib/site-url";
+import { companyMap } from "./src/lib/company-location";
 
 const isSitesStaticExport = process.env.SITES_STATIC_EXPORT === "1";
+const isDev = process.env.NODE_ENV === "development";
+const canonicalUrl = new URL(resolveSiteUrl());
+const companyHosts = ["freymcompanygroup.com", "www.freymcompanygroup.com"];
+const alternateHost = companyHosts.includes(canonicalUrl.hostname)
+  ? companyHosts.find((host) => host !== canonicalUrl.hostname)
+  : undefined;
+
+const connectSources = ["'self'"];
+if (isDev) connectSources.push("ws:", "wss:");
+try {
+  const endpoint = new URL(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "");
+  if (endpoint.protocol === "https:" || (isDev && endpoint.protocol === "http:")) {
+    connectSources.push(endpoint.origin);
+  }
+} catch {
+  // The default relative /api/contact endpoint is already covered by 'self'.
+}
+
+// A non-nonce policy preserves the statically generated pages and Next.js
+// inline hydration scripts. External scripts, script event handlers, plugins,
+// and arbitrary third-party frames are not permitted.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "script-src-attr 'none'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "media-src 'self' blob:",
+  `connect-src ${connectSources.join(" ")}`,
+  companyMap.embedUrl ? "frame-src https://www.google.com https://maps.google.com" : "frame-src 'none'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: contentSecurityPolicy },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)" },
+          ...(!isDev ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
+        ],
+      },
+    ];
+  },
   images: {
     formats: ["image/webp"],
     qualities: [75, 90],
   },
   async redirects() {
     return [
-      {
+      ...(alternateHost ? [{
         source: "/:path*",
-        has: [{ type: "host", value: "freymcompanygroup.com" }],
-        destination: "https://www.freymcompanygroup.com/:path*",
+        has: [{ type: "host" as const, value: alternateHost.replaceAll(".", "\\.") }],
+        destination: `${canonicalUrl.origin}/:path*`,
         permanent: true,
-      },
+      }] : []),
       { source: "/Home/about", destination: "/about", permanent: true },
       { source: "/About/Values", destination: "/about#values", permanent: true },
       {
@@ -39,17 +94,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/Home/constructionProject",
-        destination: "/services#construction",
+        destination: "/services/construction",
         permanent: true,
       },
       {
         source: "/Home/Decoration",
-        destination: "/services#interiors",
+        destination: "/services/interiors",
         permanent: true,
       },
       {
         source: "/Home/Generalsupplies",
-        destination: "/services#supplies",
+        destination: "/services/supplies",
         permanent: true,
       },
       {
@@ -91,6 +146,8 @@ if (isSitesStaticExport) {
   nextConfig.trailingSlash = true;
   nextConfig.images = { unoptimized: true };
   delete nextConfig.redirects;
+  // Static exports require the hosting server/CDN to supply HTTP headers.
+  delete nextConfig.headers;
 }
 
 export default nextConfig;

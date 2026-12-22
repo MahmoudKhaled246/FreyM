@@ -1,4 +1,8 @@
 import { createTransport } from "nodemailer";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { buildContactEmail, CONTACT_LOGO_CID } from "@/lib/contact-email";
+import { isValidContactEmail, normalizeEgyptianMobile } from "@/lib/contact-validation";
 import { common, services } from "@/lib/content";
 import { siteConfig } from "@/lib/seo";
 
@@ -80,10 +84,13 @@ export async function POST(request: Request) {
 
   const service = services.find(({ slug }) => slug === fields.service);
   const requestId = submitted.requestId;
+  const phone = normalizeEgyptianMobile(fields.phone);
+  if (!phone || !isValidContactEmail(fields.email)) {
+    return Response.json({ ok: false, field: !phone ? "phone" : "email" }, { status: 400, headers });
+  }
+  fields.phone = phone;
   if (
     !service ||
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email) ||
-    !/^[+()\d٠-٩۰-۹ .-]{6,40}$/.test(fields.phone) ||
     typeof requestId !== "string" ||
     !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)
   ) return fail(400);
@@ -131,22 +138,32 @@ export async function POST(request: Request) {
     socketTimeout: 10000,
   });
 
-  const sent = transporter.sendMail({
-    from: { name: "Frey-M Website", address: user },
-    to: process.env.CONTACT_TO_EMAIL || common.email,
-    replyTo: { name: fields.name, address: fields.email },
-    subject: `Frey-M website enquiry | ${service.title.en}`,
-    text: [
-      `Name: ${fields.name}`,
-      `Phone: ${fields.phone}`,
-      `Email: ${fields.email}`,
-      `Service: ${service.title.ar} / ${service.title.en}`,
-      "",
-      fields.details,
-    ].join("\n"),
-  }).then((info) => {
+  const sent = (async () => {
+    // Embed the logo instead of depending on the deployed website's domain.
+    // If the asset isn't available, the template uses a text brand header.
+    const logo = await readFile(join(process.cwd(), "public", "images", "brand", "frey-m-logo-adaptive.png"))
+      .catch(() => undefined);
+    const message = buildContactEmail({
+      ...fields,
+      service: service.title,
+      receivedAt: new Date(now),
+    }, Boolean(logo));
+    const info = await transporter.sendMail({
+      from: { name: "Frey-M Website", address: user },
+      to: process.env.CONTACT_TO_EMAIL || common.email,
+      replyTo: { name: fields.name, address: fields.email },
+      subject: `Frey-M website enquiry | ${service.title.en}`,
+      ...message,
+      attachments: logo ? [{
+        filename: "frey-m-logo.png",
+        content: logo,
+        contentType: "image/png",
+        contentDisposition: "inline",
+        cid: CONTACT_LOGO_CID,
+      }] : [],
+    });
     if (!info.accepted.length) throw new Error("SMTP rejected the contact recipient");
-  });
+  })();
 
   deliveries.set(requestId, { expiresAt: now + retryWindowMs, sent });
   try {

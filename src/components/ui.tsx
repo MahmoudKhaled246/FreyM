@@ -18,8 +18,8 @@ export function SectionHeading({ eyebrow, title, body, centered = false }: { eye
   );
 }
 
-export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link className="text-link" href={href}>{children}<span className="rtl-arrow"><ArrowLeft size={16} /></span><span className="ltr-arrow"><ArrowRight size={16} /></span></Link>;
+export function TextLink({ href, children, label }: { href: string; children: React.ReactNode; label?: Localized }) {
+  return <Link className="text-link" href={href} label={label}>{children}<span className="rtl-arrow"><ArrowLeft size={16} /></span><span className="ltr-arrow"><ArrowRight size={16} /></span></Link>;
 }
 
 export function PageHero({ image, eyebrow, title, body, className = "" }: { image: string | null; eyebrow: Localized; title: Localized; body: Localized; className?: string }) {

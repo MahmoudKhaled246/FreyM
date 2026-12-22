@@ -17,10 +17,14 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      { userAgent: "*", allow: "/", disallow: "/api/" },
+      {
+        userAgent: ["Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot"],
+        allow: "/",
+        disallow: "/api/",
+      },
+    ],
     sitemap: absoluteUrl("/sitemap.xml"),
   };
 }
