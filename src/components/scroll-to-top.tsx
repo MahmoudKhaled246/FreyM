@@ -68,7 +68,6 @@ export function ScrollToTop() {
         onClick={handleScrollToTop}
         tabIndex={visible ? 0 : -1}
         aria-label={label}
-        title={label}
       >
         <svg
           className="scroll-progress-ring"
@@ -102,7 +101,7 @@ export function ScrollToTop() {
           <ArrowUp size={20} strokeWidth={2.5} />
         </span>
 
-        <span className="scroll-to-top-tooltip" role="tooltip">
+        <span className="scroll-to-top-tooltip" aria-hidden="true">
           {label}
         </span>
       </button>

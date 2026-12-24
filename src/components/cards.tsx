@@ -43,18 +43,18 @@ function VisualPlaceholder({ icon: Icon, label }: { icon: LucideIcon; label: { a
   );
 }
 
-export function ServiceCard({ service, visual = false, index = 0 }: { service: Service; visual?: boolean; index?: number }) {
+export function ServiceCard({ service, visual = false, index = 0, number = service.number }: { service: Service; visual?: boolean; index?: number; number?: string }) {
   const Icon = serviceIcons[service.icon as keyof typeof serviceIcons] ?? Building2;
   return (
     <Reveal id={service.slug} className={`service-card ${visual ? "visual" : ""}`} delay={Math.min(index, 2) * 70}>
       {(visual || service.image) && (
         <div className="card-image">
           {service.image ? (
-            <LocalizedImage src={service.image} alt={service.title} fill quality={90} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <LocalizedImage src={service.image} alt={service.imageAlt ?? service.title} fill quality={90} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" />
           ) : (
             <VisualPlaceholder icon={Icon} label={service.title} />
           )}
-          {visual && <span className="card-number">{service.number}</span>}
+          {visual && <span className="card-number">{number}</span>}
         </div>
       )}
       <div className="service-card-body">

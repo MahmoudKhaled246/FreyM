@@ -1,4 +1,5 @@
 import { companyMap } from "./company-location";
+import { workPhotos } from "./field-photos";
 
 export type Localized = {
   ar: string;
@@ -91,6 +92,7 @@ export const common = {
   viewProject: localize("عرض تفاصيل المشروع", "View project details"),
   email: "freymcompanygroup@gmail.com",
   phone: "01227060667",
+  internationalPhone: "+201227060667",
   address: localize(
     "المنوفية - بركة السبع - شارع مسجد الأبرار",
     "Berket El Sabaa, Menoufia, Egypt",
@@ -99,7 +101,19 @@ export const common = {
   mapsEmbedUrl: companyMap.embedUrl,
 };
 
-export const services = [
+type ServiceDefinition = {
+  slug: string;
+  number: string;
+  icon: string;
+  image: string;
+  imageAlt?: Localized;
+  title: Localized;
+  description: Localized;
+  features: Localized[];
+  link: Localized;
+};
+
+export const services: ServiceDefinition[] = [
   {
     slug: "construction",
     number: "01",
@@ -127,7 +141,7 @@ export const services = [
     slug: "medical",
     number: "02",
     icon: "medical",
-    image: "/images/illustrations/medical-fit-outs.webp",
+    ...workPhotos.medicalFitout,
     title: localize("التجهيزات العامة والطبية", "General & medical fit-outs"),
     description: localize(
       "تجهيز المنشآت الطبية وغير الطبية بأحدث الأنظمة، بما في ذلك غرف العمليات المعقمة ووحدات العناية المركزة.",
@@ -144,7 +158,7 @@ export const services = [
     slug: "supplies",
     number: "03",
     icon: "supplies",
-    image: "/images/illustrations/general-supplies.webp",
+    ...workPhotos.generator,
     title: localize("التوريدات العمومية", "General supplies"),
     description: localize(
       "توريد كافة الاحتياجات الهندسية والصناعية والطبية للمؤسسات الحكومية وقطاع الأعمال بأعلى معايير الجودة.",
@@ -184,7 +198,7 @@ export const services = [
     slug: "interiors",
     number: "05",
     icon: "interiors",
-    image: "/images/illustrations/interiors.webp",
+    ...workPhotos.flooring,
     title: localize("التصميمات الداخلية والديكور", "Interior design & décor"),
     description: localize(
       "خلق بيئات معمارية ملهمة من خلال التصميم الداخلي والخارجي المبتكر والتشطيبات فائقة الجودة.",
@@ -339,13 +353,52 @@ export const projects = [
 ];
 
 export const processSteps = [
-  localize("دراسة الجدوى", "Feasibility study"),
-  localize("التصميم الأولي", "Concept design"),
-  localize("التصميم التفصيلي", "Detailed design"),
-  localize("التنفيذ والبناء", "Construction"),
-  localize("التشغيل والتكليف", "Commissioning"),
-  localize("الصيانة", "Maintenance"),
-  localize("التسليم", "Handover"),
+  {
+    title: localize("دراسة الجدوى", "Feasibility study"),
+    description: localize(
+      "تقييم الاحتياجات والتكلفة",
+      "Assess needs and costs",
+    ),
+  },
+  {
+    title: localize("التصميم الأولي", "Concept design"),
+    description: localize("اختيار الفكرة والبدائل", "Compare design options"),
+  },
+  {
+    title: localize("التصميم التفصيلي", "Detailed design"),
+    description: localize(
+      "إعداد الرسومات والمواصفات",
+      "Prepare drawings and specifications",
+    ),
+  },
+  {
+    title: localize("التنفيذ والبناء", "Construction"),
+    description: localize(
+      "تنفيذ الأعمال وفحص الجودة",
+      "Carry out work and check quality",
+    ),
+  },
+  {
+    title: localize("التشغيل والتكليف", "Commissioning"),
+    description: localize(
+      "اختبار الأنظمة وتشغيلها",
+      "Test and commission systems",
+    ),
+  },
+  {
+    title: localize("الصيانة", "Maintenance"),
+    description: localize(
+      "متابعة الأداء ومعالجة الأعطال",
+      "Monitor performance and address faults",
+    ),
+  },
+  {
+    title: localize("التسليم", "Handover"),
+    description: localize(
+      "تسليم الأعمال ووثائقها",
+      "Hand over the work and records",
+    ),
+  },
 ];
 
 export const executiveLeader = {
@@ -471,7 +524,10 @@ export const newsItems = [
   {
     slug: "operating-rooms-milestone",
     image: "/images/illustrations/operating-room.webp",
-    imageAlt: localize("صورة توضيحية لغرفة عمليات", "Illustration of an operating room"),
+    imageAlt: localize(
+      "صورة توضيحية لغرفة عمليات",
+      "Illustration of an operating room",
+    ),
     tag: localize("تحديثات المشروعات", "Project update"),
     title: localize(
       "استكمال منظومة تجهيز غرف العمليات الكبرى",
@@ -496,7 +552,10 @@ export const newsItems = [
   {
     slug: "critical-maintenance",
     image: "/images/field/electrical-maintenance.webp",
-    imageAlt: localize("فني يفحص لوحة كهربائية", "Technician inspecting an electrical panel"),
+    imageAlt: localize(
+      "فني يفحص لوحة كهربائية",
+      "Technician inspecting an electrical panel",
+    ),
     tag: localize("الصيانة والتشغيل", "Maintenance & operations"),
     title: localize(
       "لماذا تبدأ موثوقية المنشآت الحيوية بالصيانة الوقائية؟",
@@ -521,7 +580,10 @@ export const newsItems = [
   {
     slug: "standby-power",
     image: "/images/field/electrical-panel-review.webp",
-    imageAlt: localize("فني يراجع لوحة توزيع كهربائية", "Technician reviewing an electrical distribution panel"),
+    imageAlt: localize(
+      "فني يراجع لوحة توزيع كهربائية",
+      "Technician reviewing an electrical distribution panel",
+    ),
     tag: localize("حلول الطاقة", "Power systems"),
     title: localize(
       "رفع جاهزية أنظمة الديزل والطاقة الاحتياطية",
@@ -557,15 +619,18 @@ export const companies = [
       "The group arm for construction, maintenance and engineering consultancy.",
     ),
     highlights: [
-      localize("أعمال التشييد والبناء والصيانة", "Construction & facility maintenance"),
+      localize(
+        "أعمال التشييد والبناء والصيانة",
+        "Construction & facility maintenance",
+      ),
       localize("الاستشارات والإشراف الهندسي", "Engineering consultancy"),
     ],
   },
   {
     number: "02",
     title: localize(
-      "مكتب ثري 3 إم للمقاولات العمومية",
-      "3M General Contracting Office",
+      "مكتب فري إم للمقاولات العمومية",
+      "Frey M General Contracting Office",
     ),
     body: localize(
       "متخصص في تنفيذ المباني السكنية والتوريدات العمومية وخدمات المؤسسات.",
@@ -573,7 +638,10 @@ export const companies = [
     ),
     highlights: [
       localize("تنفيذ المباني السكنية", "Residential building projects"),
-      localize("التوريدات العمومية وخدمات المؤسسات", "General supplies & institutional services"),
+      localize(
+        "التوريدات العمومية وخدمات المؤسسات",
+        "General supplies & institutional services",
+      ),
     ],
   },
   {
@@ -584,8 +652,14 @@ export const companies = [
       "Medical supplies, clinical fit-outs and hospital maintenance.",
     ),
     highlights: [
-      localize("التوريدات والتجهيزات الطبية", "Medical supplies & clinical fit-outs"),
-      localize("صيانة المستشفيات والأجهزة الطبية", "Hospital & medical equipment maintenance"),
+      localize(
+        "التوريدات والتجهيزات الطبية",
+        "Medical supplies & clinical fit-outs",
+      ),
+      localize(
+        "صيانة المستشفيات والأجهزة الطبية",
+        "Hospital & medical equipment maintenance",
+      ),
     ],
   },
 ];

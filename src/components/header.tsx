@@ -102,6 +102,7 @@ export function Header() {
                       <Fragment key={index}>
                         <span
                           className={isExtra ? "topbar-marquee-extra" : undefined}
+                          aria-hidden={isExtra || undefined}
                           dir={language === "ar" ? "rtl" : "ltr"}
                         >
                           <Clock3 size={15} />
@@ -116,7 +117,8 @@ export function Header() {
                           className={isExtra ? "topbar-marquee-extra" : undefined}
                           dir="ltr"
                           href={`tel:${common.phone}`}
-                          tabIndex={isDuplicate ? -1 : undefined}
+                          aria-hidden={isExtra || undefined}
+                          tabIndex={isDuplicate || isExtra ? -1 : undefined}
                         >
                           <Phone size={15} />
                           {common.phone}
@@ -125,7 +127,8 @@ export function Header() {
                           className={isExtra ? "topbar-marquee-extra" : undefined}
                           dir="ltr"
                           href={`mailto:${common.email}`}
-                          tabIndex={isDuplicate ? -1 : undefined}
+                          aria-hidden={isExtra || undefined}
+                          tabIndex={isDuplicate || isExtra ? -1 : undefined}
                         >
                           <Mail size={15} />
                           {common.email}
@@ -143,7 +146,7 @@ export function Header() {
               href={alternatePath}
               hrefLang={alternateLanguage}
               onClick={switchLanguage}
-              aria-label={text(localize("تغيير اللغة", "Change language"))}
+              aria-label={text(localize("EN العربية (التبديل إلى الإنجليزية)", "EN العربية (Switch to Arabic)"))}
             >
               <span className={language === "en" ? "active" : ""}>EN</span>
               <span className={language === "ar" ? "active" : ""}>العربية</span>

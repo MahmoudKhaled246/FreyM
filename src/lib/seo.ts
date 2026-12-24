@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { newsItems, projects, services, type Localized } from "@/lib/content";
+import { common, newsItems, projects, services, type Localized } from "@/lib/content";
+import { workPhotos } from "@/lib/field-photos";
 import { localizePath, type Language } from "@/lib/locale";
 import { serviceDetails } from "@/lib/service-details";
 import { resolveSiteUrl } from "@/lib/site-url";
@@ -11,9 +12,10 @@ export const siteConfig = {
   description:
     "مجموعة فري إم للمقاولات والهندسة في مصر: حلول متكاملة في التشييد والصيانة والتجهيزات الطبية والتوريدات والتصميم الداخلي.",
   url: resolveSiteUrl(),
-  email: "freymcompanygroup@gmail.com",
-  phone: "+201227060667",
-  facebookUrl: "https://www.facebook.com/p/FREY-M-Company-Group-61577563187413/",
+  email: common.email,
+  phone: common.internationalPhone,
+  facebookUrl: "https://www.facebook.com/profile.php?id=61583630713422",
+  linkedInUrl: "https://www.linkedin.com/company/frey-m-company-group/home/",
 } as const;
 
 export const isIndexableDeployment =
@@ -32,75 +34,142 @@ type PageSeo = {
 
 const pages: Record<string, PageSeo> = {
   "/": {
-    title: { ar: "مجموعة فري إم | مقاولات وهندسة في مصر", en: "Frey-M Company Group | Engineering and Contracting in Egypt" },
-    description: { ar: siteConfig.description, en: "Frey-M Company Group delivers construction, facility maintenance, medical fit-out and general supplies for projects in Egypt." },
+    title: {
+      ar: "مجموعة فري إم | مقاولات وهندسة في مصر",
+      en: "Frey-M Company Group | Engineering and Contracting in Egypt",
+    },
+    description: {
+      ar: siteConfig.description,
+      en: "Frey-M Company Group delivers construction, facility maintenance, medical fit-out and general supplies for projects in Egypt.",
+    },
     image: "/images/field/foundation-site-a.webp",
   },
   "/about": {
     title: { ar: "عن مجموعة فري إم", en: "About Frey-M Company Group" },
-    description: { ar: "تعرف على قصة مجموعة فري إم للمقاولات والهندسة، رؤيتنا وقيمنا وخبرات فريق القيادة في تنفيذ المشروعات داخل مصر.", en: "Meet the Frey-M leadership team and learn about the values and experience behind our engineering and contracting work in Egypt." },
+    description: {
+      ar: "تعرف على قصة مجموعة فري إم للمقاولات والهندسة، رؤيتنا وقيمنا وخبرات فريق القيادة في تنفيذ المشروعات داخل مصر.",
+      en: "Meet the Frey-M leadership team and learn about the values and experience behind our engineering and contracting work in Egypt.",
+    },
     image: "/images/field/building-exterior.webp",
   },
   "/contact": {
     title: { ar: "تواصل مع مجموعة فري إم", en: "Contact Frey-M" },
-    description: { ar: "تواصل مع مجموعة فري إم لطلب استشارة أو عرض سعر لمشروعات المقاولات والتشييد والصيانة والتجهيزات الطبية والتوريدات.", en: "Ask Frey-M for a consultation or quote for construction, maintenance, medical fit-out or general supplies in Egypt." },
+    description: {
+      ar: "تواصل مع مجموعة فري إم لطلب استشارة أو عرض سعر لمشروعات المقاولات والتشييد والصيانة والتجهيزات الطبية والتوريدات.",
+      en: "Ask Frey-M for a consultation or quote for construction, maintenance, medical fit-out or general supplies in Egypt.",
+    },
     image: "/images/illustrations/engineering-consultation.webp",
   },
   "/news": {
-    title: { ar: "الأخبار والرؤى الهندسية", en: "Engineering News and Insights" },
-    description: { ar: "أخبار المشروعات والرؤى الهندسية من مجموعة فري إم.", en: "Read Frey-M project updates and practical insights on construction quality, maintenance and facility operations." },
+    title: {
+      ar: "الأخبار والرؤى الهندسية",
+      en: "Engineering News and Insights",
+    },
+    description: {
+      ar: "أخبار المشروعات والرؤى الهندسية من مجموعة فري إم.",
+      en: "Read Frey-M project updates and practical insights on construction quality, maintenance and facility operations.",
+    },
     image: "/images/field/site-supervision.webp",
   },
   "/privacy": {
     title: { ar: "سياسة الخصوصية", en: "Privacy Policy" },
-    description: { ar: "كيفية التعامل مع البيانات التي ترسلها عبر موقع مجموعة فري إم.", en: "Learn how Frey-M handles information you send through its website contact form." },
+    description: {
+      ar: "كيفية التعامل مع البيانات التي ترسلها عبر موقع مجموعة فري إم.",
+      en: "Learn how Frey-M handles information you send through its website contact form.",
+    },
     image: "/images/brand/frey-m-logo-adaptive.png",
   },
   "/profile": {
-    title: { ar: "سابقة الأعمال والقدرات الحالية", en: "Project Experience and Current Capabilities" },
-    description: { ar: "سابقة أعمال مجموعة فري إم ومسارات العمل والتشغيل الحالية.", en: "Explore Frey-M’s project experience and current capabilities in construction, medical fit-out and facility maintenance." },
-    image: "/images/field/site-survey.webp",
+    title: {
+      ar: "سابقة الأعمال والقدرات الحالية",
+      en: "Project Experience and Current Capabilities",
+    },
+    description: {
+      ar: "استعرض سجل سابقة أعمال مجموعة فري إم في المقاولات والصيانة والتوريدات وإصلاح الأجهزة الطبية، وابحث حسب المحافظة أو جهة الإسناد.",
+      en: "Browse Frey-M’s construction, maintenance, supply and medical equipment repair archive by governorate and contracting authority.",
+    },
+    image: workPhotos.roof.image,
   },
   "/projects": {
-    title: { ar: "مشروعات فري إم الهندسية", en: "Engineering and Construction Projects" },
-    description: { ar: "استعرض مشروعات مجموعة فري إم في التشييد والصيانة والتجهيزات الطبية والتوريدات للقطاعات الحكومية والمنشآت الحيوية في مصر.", en: "Explore Frey-M’s construction, maintenance and medical fit-out projects for public-sector and critical facilities in Egypt." },
+    title: {
+      ar: "مشروعات فري إم الهندسية",
+      en: "Engineering and Construction Projects",
+    },
+    description: {
+      ar: "استعرض مشروعات مجموعة فري إم في التشييد والصيانة والتجهيزات الطبية والتوريدات للقطاعات الحكومية والمنشآت الحيوية في مصر.",
+      en: "Explore Frey-M’s construction, maintenance and medical fit-out projects for public-sector and critical facilities in Egypt.",
+    },
     image: "/images/field/demolition-site.webp",
   },
   "/projects/operating-rooms": {
-    title: { ar: "تجهيز غرف العمليات والغازات الطبية", en: "Operating Room Fit-Out and Medical Gases" },
-    description: { ar: "مشروع مجموعة فري إم لاستكمال وتأهيل غرف العمليات الكبرى وشبكات الغازات الطبية والأنظمة الكهروميكانيكية بمستشفى كفر الشيخ العام.", en: "See Frey-M’s operating room rehabilitation, medical gas network and electromechanical work at Kafr El Sheikh General Hospital." },
+    title: {
+      ar: "تجهيز غرف العمليات والغازات الطبية",
+      en: "Operating Room Fit-Out and Medical Gases",
+    },
+    description: {
+      ar: "مشروع مجموعة فري إم لاستكمال وتأهيل غرف العمليات الكبرى وشبكات الغازات الطبية والأنظمة الكهروميكانيكية بمستشفى كفر الشيخ العام.",
+      en: "See Frey-M’s operating room rehabilitation, medical gas network and electromechanical work at Kafr El Sheikh General Hospital.",
+    },
     image: "/images/illustrations/operating-room.webp",
   },
   "/services": {
-    title: { ar: "خدمات المقاولات والتشييد والصيانة", en: "Construction and Engineering Services" },
-    description: { ar: "خدمات مجموعة فري إم في المقاولات والتشييد والصيانة والتجهيزات الطبية والتوريدات العمومية والتصميم الداخلي وتنسيق المواقع.", en: "Explore Frey-M’s construction, maintenance, medical fit-out, general supplies, interior design and landscaping services in Egypt." },
+    title: {
+      ar: "خدمات المقاولات والتشييد والصيانة",
+      en: "Construction and Engineering Services",
+    },
+    description: {
+      ar: "خدمات مجموعة فري إم في المقاولات والتشييد والصيانة والتجهيزات الطبية والتوريدات العمومية والتصميم الداخلي وتنسيق المواقع.",
+      en: "Explore Frey-M’s construction, maintenance, medical fit-out, general supplies, interior design and landscaping services in Egypt.",
+    },
     image: "/images/field/construction-crew.webp",
   },
   "/terms": {
     title: { ar: "الشروط والأحكام", en: "Terms of Use" },
-    description: { ar: "شروط استخدام موقع مجموعة فري إم وإرسال طلبات التواصل.", en: "Read the terms for using the Frey-M website and submitting project enquiries." },
+    description: {
+      ar: "شروط استخدام موقع مجموعة فري إم وإرسال طلبات التواصل.",
+      en: "Read the terms for using the Frey-M website and submitting project enquiries.",
+    },
     image: "/images/brand/frey-m-logo-adaptive.png",
   },
 };
 
-export function createPageMetadata(path: string, language: Language = "ar"): Metadata {
+export function createPageMetadata(
+  path: string,
+  language: Language = "ar",
+): Metadata {
   const [, section, slug] = path.split("/");
-  const service = section === "services" ? services.find((item) => item.slug === slug) : undefined;
+  const service =
+    section === "services"
+      ? services.find((item) => item.slug === slug)
+      : undefined;
   const detail = service && serviceDetails[service.slug];
-  const project = section === "projects" ? projects.find((item) => item.slug === slug) : undefined;
-  const entries = section === "news" ? newsItems : section === "projects" ? projects : [];
-  const page = pages[path] ?? (service && detail ? { ...detail, image: service.image } : undefined) ?? entries.find((entry) => entry.slug === slug);
+  const project =
+    section === "projects"
+      ? projects.find((item) => item.slug === slug)
+      : undefined;
+  const entries =
+    section === "news" ? newsItems : section === "projects" ? projects : [];
+  const page =
+    pages[path] ??
+    (service && detail ? { ...detail, image: service.image } : undefined) ??
+    entries.find((entry) => entry.slug === slug);
   if (!page) return {};
 
   const title = page.title[language];
-  const description = project && !pages[path]
-    ? `${page.description[language]} ${language === "ar" ? "الموقع:" : "Location:"} ${project.location[language]}.`
-    : page.description[language];
+  const description =
+    project && !pages[path]
+      ? `${page.description[language]} ${language === "ar" ? "الموقع:" : "Location:"} ${project.location[language]}.`
+      : page.description[language];
   const canonical = absoluteUrl(localizePath(path, language));
-  const socialTitle = path === "/"
-    ? (language === "ar" ? `${title} | Frey-M` : title)
-    : `${title} | ${siteConfig.name}`;
-  const image = absoluteUrl(page.image ?? "/images/brand/frey-m-logo-adaptive.png");
+  const socialTitle =
+    path === "/"
+      ? language === "ar"
+        ? `${title} | Frey-M`
+        : title
+      : `${title} | ${siteConfig.name}`;
+  const image = absoluteUrl(
+    page.image ?? "/images/brand/frey-m-logo-adaptive.png",
+  );
   const arabicUrl = absoluteUrl(localizePath(path, "ar"));
 
   return {

@@ -1,7 +1,8 @@
+import { after } from "next/server";
 import { createTransport } from "nodemailer";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { buildContactEmail, CONTACT_LOGO_CID } from "@/lib/contact-email";
+import { buildContactConfirmationEmail, buildContactEmail, CONTACT_LOGO_CID } from "@/lib/contact-email";
 import { isValidContactEmail, normalizeEgyptianMobile } from "@/lib/contact-validation";
 import { common, services } from "@/lib/content";
 import { siteConfig } from "@/lib/seo";
@@ -83,6 +84,7 @@ export async function POST(request: Request) {
   }
 
   const service = services.find(({ slug }) => slug === fields.service);
+  const language = submitted.language === "en" ? "en" : "ar";
   const requestId = submitted.requestId;
   const phone = normalizeEgyptianMobile(fields.phone);
   if (!phone || !isValidContactEmail(fields.email)) {
@@ -137,30 +139,31 @@ export async function POST(request: Request) {
     greetingTimeout: 5000,
     socketTimeout: 10000,
   });
+  const from = { name: "Frey-M Website", address: user };
+  // Embed the logo so both messages can render it without loading the website.
+  const logoAttachments = readFile(join(process.cwd(), "public", "images", "brand", "frey-m-logo-adaptive.png"))
+    .then((logo) => [{
+      filename: "frey-m-logo.png",
+      content: logo,
+      contentType: "image/png",
+      contentDisposition: "inline" as const,
+      cid: CONTACT_LOGO_CID,
+    }], () => []);
 
   const sent = (async () => {
-    // Embed the logo instead of depending on the deployed website's domain.
-    // If the asset isn't available, the template uses a text brand header.
-    const logo = await readFile(join(process.cwd(), "public", "images", "brand", "frey-m-logo-adaptive.png"))
-      .catch(() => undefined);
+    const attachments = await logoAttachments;
     const message = buildContactEmail({
       ...fields,
       service: service.title,
       receivedAt: new Date(now),
-    }, Boolean(logo));
+    }, attachments.length > 0);
     const info = await transporter.sendMail({
-      from: { name: "Frey-M Website", address: user },
+      from,
       to: process.env.CONTACT_TO_EMAIL || common.email,
       replyTo: { name: fields.name, address: fields.email },
       subject: `Frey-M website enquiry | ${service.title.en}`,
       ...message,
-      attachments: logo ? [{
-        filename: "frey-m-logo.png",
-        content: logo,
-        contentType: "image/png",
-        contentDisposition: "inline",
-        cid: CONTACT_LOGO_CID,
-      }] : [],
+      attachments,
     });
     if (!info.accepted.length) throw new Error("SMTP rejected the contact recipient");
   })();
@@ -168,10 +171,28 @@ export async function POST(request: Request) {
   deliveries.set(requestId, { expiresAt: now + retryWindowMs, sent });
   try {
     await sent;
-    return Response.json({ ok: true }, { headers });
   } catch {
     deliveries.delete(requestId);
     console.error("SMTP contact request could not complete");
     return fail(502);
   }
+
+  after(async () => {
+    try {
+      const attachments = await logoAttachments;
+      const confirmation = buildContactConfirmationEmail(service.title[language], language, attachments.length > 0);
+      const info = await transporter.sendMail({
+        from,
+        to: { name: "", address: fields.email },
+        ...confirmation,
+        attachments,
+        headers: { "Auto-Submitted": "auto-replied" },
+      });
+      if (!info.accepted.length) throw new Error("SMTP rejected the confirmation recipient");
+    } catch {
+      console.error("SMTP contact confirmation could not complete");
+    }
+  });
+
+  return Response.json({ ok: true }, { headers });
 }

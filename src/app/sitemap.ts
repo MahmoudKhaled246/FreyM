@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { newsItems, projects, services } from "@/lib/content";
+import { workPhotos } from "@/lib/field-photos";
 import { localizePath } from "@/lib/locale";
 import { absoluteUrl, isIndexableDeployment } from "@/lib/seo";
 
@@ -20,7 +21,7 @@ const pages = [
     images: services.flatMap((service) => service.image ? [service.image] : []),
   },
   { path: "/projects", images: ["/images/field/demolition-site.webp"] },
-  { path: "/profile", images: ["/images/field/site-survey.webp"] },
+  { path: "/profile", images: [workPhotos.roof.image] },
   { path: "/news", images: ["/images/field/site-supervision.webp"] },
   { path: "/contact", images: ["/images/illustrations/engineering-consultation.webp"] },
   { path: "/privacy", images: [] },

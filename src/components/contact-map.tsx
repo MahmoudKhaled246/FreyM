@@ -30,7 +30,7 @@ export function ContactMap() {
         src={common.mapsEmbedUrl}
         title={text(localize("خريطة عنوان مقر مجموعة فري إم", "Map of Frey-M head office address"))}
         loading="lazy"
-        referrerPolicy="no-referrer"
+        referrerPolicy="strict-origin-when-cross-origin"
         className="contact-map-frame"
       />}
     </div>

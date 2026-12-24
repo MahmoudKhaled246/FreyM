@@ -71,7 +71,6 @@ export function FilmPreviewModal() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        aria-label={isArabic ? "شاهد الفيلم التعريفي لفري إم" : "Watch the Frey-M company film"}
       >
         <span className="home-hero-film-media">
           <Image
@@ -88,7 +87,7 @@ export function FilmPreviewModal() {
           <Play size={31} fill="currentColor" />
         </span>
         <span className="home-hero-visual-caption">
-          <span>FREY-M / FILM</span>
+          <span aria-hidden="true">FREY-M / FILM</span>
           <strong>{isArabic ? "شاهد فيلم الشركة" : "Watch our company film"}</strong>
         </span>
       </button>

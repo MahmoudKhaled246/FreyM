@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
 import { resolveSiteUrl } from "./src/lib/site-url";
-import { companyMap } from "./src/lib/company-location";
 
 const isSitesStaticExport = process.env.SITES_STATIC_EXPORT === "1";
 const isDev = process.env.NODE_ENV === "development";
@@ -33,7 +32,6 @@ const contentSecurityPolicy = [
   "font-src 'self'",
   "media-src 'self' blob:",
   `connect-src ${connectSources.join(" ")}`,
-  companyMap.embedUrl ? "frame-src https://www.google.com https://maps.google.com" : "frame-src 'none'",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -49,13 +47,20 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Content-Security-Policy", value: contentSecurityPolicy },
+          { key: "Content-Security-Policy", value: `${contentSecurityPolicy}; frame-src 'none'` },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)" },
           ...(!isDev ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
         ],
       },
+      ...["/contact", "/en/contact"].map((source) => ({
+        source,
+        headers: [{
+          key: "Content-Security-Policy",
+          value: `${contentSecurityPolicy}; frame-src https://www.google.com`,
+        }],
+      })),
     ];
   },
   images: {

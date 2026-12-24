@@ -6,6 +6,7 @@ import {
   BadgeCheck,
   Building2,
   Check,
+  ExternalLink,
   Headphones,
   ShieldCheck,
 } from "lucide-react";
@@ -126,6 +127,7 @@ export default function HomePage() {
                 <span className="home-hero-title-line">
                   <T value={localize("نبني ما", "We build what")} />
                 </span>
+                {" "}
                 <span className="home-hero-title-line home-hero-title-accent">
                   <T value={localize("يستحق أن يدوم", "deserves to last")} />
                 </span>
@@ -165,6 +167,7 @@ export default function HomePage() {
       </section>
 
       <section className="feature-strip">
+        <h2 className="sr-only"><T value={localize("مميزات مجموعة فري إم", "Frey-M strengths")} /></h2>
         <div className="container feature-grid">
           {promises.map(({ icon: Icon, title, body }, index) => (
             <Reveal className="feature-card" key={title.ar} delay={index * 70}>
@@ -315,24 +318,19 @@ export default function HomePage() {
             )}
           />
           <div className="process-grid process-grid-six">
-            {processSteps.slice(0, 6).map((step, index) => (
+            {processSteps.slice(0, 6).map(({ title, description }, index) => (
               <Reveal
                 className="process-step"
-                key={step.ar}
+                key={title.ar}
                 delay={index * 55}
                 tabIndex={0}
               >
                 <strong>{String(index + 1).padStart(2, "0")}</strong>
                 <h3>
-                  <T value={step} />
+                  <T value={title} />
                 </h3>
                 <p>
-                  <T
-                    value={localize(
-                      "مرحلة موثقة بمعايير واضحة",
-                      "A clearly governed stage",
-                    )}
-                  />
+                  <T value={description} />
                 </p>
               </Reveal>
             ))}
@@ -479,9 +477,12 @@ export default function HomePage() {
                   )}
                 />
               </h3>
-              <p>
-                <T value={common.address} />
-              </p>
+              {common.mapsUrl ? (
+                <a className="contact-address-link" href={common.mapsUrl} target="_blank" rel="noopener noreferrer">
+                  <T value={common.address} />
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              ) : <p><T value={common.address} /></p>}
             </div>
             <div className="contact-card">
               <h3>
@@ -492,8 +493,8 @@ export default function HomePage() {
                   )}
                 />
               </h3>
-              <a dir="ltr" href={`tel:${common.phone}`}>
-                {common.phone} +20
+              <a dir="ltr" href={`tel:${common.internationalPhone}`}>
+                +20 122 706 0667
               </a>
             </div>
           </Reveal>

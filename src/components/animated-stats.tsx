@@ -23,12 +23,12 @@ export function AnimatedStats({
   className?: string;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [values, setValues] = useState(() => items.map(() => 0));
+  const [values, setValues] = useState(() => items.map((item) => item.value));
   const [hasStarted, setHasStarted] = useState(false);
 
   useEffect(() => {
     const node = containerRef.current;
-    if (!node || hasStarted) return;
+    if (!node || hasStarted || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -78,10 +78,8 @@ export function AnimatedStats({
 
         return (
           <div className="hero-stat" key={`${item.value}-${item.label.ar}`}>
-            <strong
-              dir="ltr"
-              aria-label={`${prefix}${item.value.toLocaleString("en-US")}${suffix}`}
-            >
+            <strong dir="ltr">
+              <span className="sr-only">{`${prefix}${item.value.toLocaleString("en-US")}${suffix}`}</span>
               <span aria-hidden="true">
                 {prefix}
                 {values[index].toLocaleString("en-US")}

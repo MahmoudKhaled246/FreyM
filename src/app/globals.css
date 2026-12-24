@@ -3361,9 +3361,35 @@ img {
   align-items: start;
 }
 
-.contact-side {
+.contact-side,
+.contact-info-group {
   display: grid;
   gap: 17px;
+}
+
+@media (width > 900px) {
+  .contact-grid-balanced {
+    align-items: stretch;
+  }
+
+  .contact-grid-balanced .contact-form-panel {
+    display: grid;
+    min-width: 0;
+  }
+
+  .contact-grid-balanced .contact-form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-grid-balanced .contact-form-details {
+    flex-grow: 1;
+    grid-template-rows: auto 1fr;
+  }
+
+  .contact-grid-balanced .contact-side {
+    align-content: space-between;
+  }
 }
 
 .contact-card {
@@ -3385,17 +3411,69 @@ img {
 
 .contact-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-.contact-cards-grid .contact-card {
-  text-align: center;
+.contact-method {
+  position: relative;
+  display: grid;
+  height: 100%;
   min-height: 240px;
+  align-content: start;
+  justify-items: center;
+  text-align: center;
 }
 
-.contact-cards-grid .icon-tile {
-  margin-inline: auto;
+.contact-method-copy {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.contact-method-copy p {
+  margin: 0;
+}
+
+.contact-method-copy .contact-method-detail {
+  margin-block-start: 4px;
+}
+
+.contact-method-arrow {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-end: 16px;
+  opacity: 0.85;
+}
+
+[dir="rtl"] .contact-method-arrow {
+  transform: scaleX(-1);
+}
+
+a.contact-method {
+  cursor: pointer;
+}
+
+a.contact-method:is(:focus-visible, :active) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.contact-method:hover {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    box-shadow: var(--shadow);
+  }
+
+  a.contact-method:hover .icon-tile {
+    background: color-mix(in srgb, var(--primary) 19%, var(--surface-secondary));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a.contact-method:hover {
+    transform: translateY(-4px);
+  }
 }
 
 .contact-card .contact-address-link {
@@ -4174,11 +4252,38 @@ img {
   }
 
   .contact-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
-  .contact-cards-grid .contact-card {
-    min-height: 0;
+  .contact-method {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 92px;
+    align-items: center;
+    align-content: center;
+    justify-items: start;
+    gap: 12px;
+    padding: 15px;
+    text-align: start;
+  }
+
+  .contact-method .icon-tile {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+  }
+
+  .contact-method-copy h3 {
+    margin: 0 0 3px;
+  }
+
+  .contact-method-copy p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .contact-method-arrow {
+    position: static;
   }
 
   .news-grid {
@@ -4821,15 +4926,17 @@ img {
 .scroll-to-top-tooltip {
   position: absolute;
   bottom: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
+  right: 0;
+  width: max-content;
+  max-width: min(16rem, calc(100vw - 4.5rem));
+  transform: translateY(6px);
   padding: 6px 12px;
   background: var(--surface-raised);
   border: 1px solid var(--border);
   color: var(--foreground);
   font-size: 0.78rem;
   font-weight: 700;
-  white-space: nowrap;
+  text-align: center;
   border-radius: 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   pointer-events: none;
@@ -4845,22 +4952,21 @@ img {
 .scroll-to-top-btn:focus-visible .scroll-to-top-tooltip {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
 }
 
 .scroll-to-top-tooltip::after {
   content: "";
   position: absolute;
   top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 19px;
   border: 5px solid transparent;
   border-top-color: var(--border);
 }
 
 @media (hover: none) {
-  .scroll-to-top-tooltip {
-    display: none !important;
+  .scroll-to-top-btn:not(:focus-visible) .scroll-to-top-tooltip {
+    display: none;
   }
 }
 

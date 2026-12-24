@@ -2,7 +2,7 @@
 
 import { ChevronDown, Send } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { T, useLocalized } from "@/components/preferences";
+import { T, useLocalized, usePreferences } from "@/components/preferences";
 import { common, localize, services } from "@/lib/content";
 import { isValidContactEmail, normalizeEgyptianMobile } from "@/lib/contact-validation";
 
@@ -14,6 +14,7 @@ function isValidField(field: ValidatedField, value: string) {
 }
 
 export function ContactForm({ title = true }: { title?: boolean }) {
+  const { language } = usePreferences();
   const text = useLocalized();
   const [status, setStatus] = useState<Status>("idle");
   const [fieldErrors, setFieldErrors] = useState({ phone: false, email: false });
@@ -55,6 +56,7 @@ export function ContactForm({ title = true }: { title?: boolean }) {
     }
     fields.phone = phone;
     fields.email = email;
+    fields.language = language;
     const body = JSON.stringify(fields);
     submitting.current = true;
     setStatus("sending");
@@ -125,7 +127,7 @@ export function ContactForm({ title = true }: { title?: boolean }) {
           <ChevronDown size={14} aria-hidden="true" />
         </span>
       </label>
-      <label><span><T value={localize("تفاصيل المشروع أو الاستفسار", "Project details")} /></span><textarea name="details" required maxLength={4000} placeholder={text(localize("كيف يمكننا مساعدتكم؟", "How can we help?"))} /></label>
+      <label className="contact-form-details"><span><T value={localize("تفاصيل المشروع أو الاستفسار", "Project details")} /></span><textarea name="details" required maxLength={4000} placeholder={text(localize("كيف يمكننا مساعدتكم؟", "How can we help?"))} /></label>
       <div className="contact-trap" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" aria-label="Website" /></div>
       <button className="button button-primary form-submit" type="submit" disabled={status === "sending"}>
         <T value={status === "sending" ? localize("جارٍ الإرسال…", "Sending…") : localize("إرسال الطلب الآن", "Send request")} /><Send size={18} />

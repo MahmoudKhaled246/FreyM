@@ -1,9 +1,11 @@
 import { Activity, ClipboardCheck, Gauge, ShieldCheck } from "lucide-react";
-import { ProjectCard, ServiceCard } from "@/components/cards";
+import { ServiceCard } from "@/components/cards";
 import { Reveal } from "@/components/reveal";
 import { T } from "@/components/preferences";
 import { CTA, PageHero, SectionHeading } from "@/components/ui";
-import { localize, projects, services } from "@/lib/content";
+import { WorkArchive } from "@/components/work-archive";
+import { localize, services } from "@/lib/content";
+import { workPhotos } from "@/lib/field-photos";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata("/profile");
@@ -51,15 +53,15 @@ export default function ProfilePage() {
   return (
     <>
       <PageHero
-        image="/images/field/site-survey.webp"
+        image={workPhotos.roof.image}
         eyebrow={localize("الخبرة بالأرقام والمواقع", "Experience in practice")}
         title={localize(
           "سابقة الأعمال والقدرات الحالية",
           "Work profile and current capabilities",
         )}
         body={localize(
-          "عرض مركز لمسارات العمل التي نديرها اليوم ونماذج من المشروعات التي نفذناها في القطاعات الحيوية.",
-          "A focused view of the programs we operate today and selected projects delivered across essential sectors.",
+          "تعرّف على مسارات العمل الحالية، واستعرض سجل العقود والمشروعات والتوريدات وأعمال الصيانة والإصلاح.",
+          "Explore our current programs and browse our record of contracts, projects, supplies, maintenance and repairs.",
         )}
       />
 
@@ -83,6 +85,7 @@ export default function ProfilePage() {
                 service={service}
                 visual
                 index={index}
+                number={String(index + 1).padStart(2, "0")}
               />
             ))}
           </div>
@@ -94,19 +97,15 @@ export default function ProfilePage() {
           <SectionHeading
             eyebrow={localize("الأعمال السابقة", "Previous work")}
             title={localize(
-              "مشروعات تمثل خبرتنا الميدانية",
-              "Projects that represent our field experience",
+              "سجل سابقة الأعمال الكامل",
+              "Complete work archive",
             )}
             body={localize(
-              "نماذج مختارة من أعمال التوريد والصيانة والتجهيزات الطبية والأنظمة الكهروميكانيكية.",
-              "Selected supply, maintenance, medical fit-out and electromechanical work.",
+              "ابحث باسم المنشأة أو نوع العمل أو الجهاز، وصفِّ النتائج حسب المحافظة وجهة الإسناد.",
+              "Search by facility, scope or equipment, or filter the archive by governorate and contracting authority.",
             )}
           />
-          <div className="project-grid">
-            {projects.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} />
-            ))}
-          </div>
+          <WorkArchive />
         </div>
       </section>
 

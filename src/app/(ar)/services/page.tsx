@@ -45,24 +45,19 @@ export default function ServicesPage() {
             )}
           />
           <div className="process-grid">
-            {processSteps.map((step, index) => (
+            {processSteps.map(({ title, description }, index) => (
               <Reveal
                 className="process-step"
-                key={step.ar}
+                key={title.ar}
                 delay={index * 50}
                 tabIndex={0}
               >
                 <strong>{String(index + 1).padStart(2, "0")}</strong>
                 <h3>
-                  <T value={step} />
+                  <T value={title} />
                 </h3>
                 <p>
-                  <T
-                    value={localize(
-                      "إجراءات موثقة وواضحة",
-                      "Documented and controlled",
-                    )}
-                  />
+                  <T value={description} />
                 </p>
               </Reveal>
             ))}
