@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { resolveSiteUrl } from "./src/lib/site-url";
+import { resolveSiteUrl } from "./src/lib/site-url.ts";
 
 const isSitesStaticExport = process.env.SITES_STATIC_EXPORT === "1";
 const isDev = process.env.NODE_ENV === "development";
