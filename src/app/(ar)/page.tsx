@@ -20,6 +20,7 @@ import { CompanyStructuredData } from "@/components/company-structured-data";
 import { AnimatedStats } from "@/components/animated-stats";
 import { CEOMessageSection } from "@/components/ceo-message";
 import { ContactForm } from "@/components/contact-form";
+import { countryNames } from "@/lib/country-names";
 import { FAQ } from "@/components/faq";
 import { FilmPreviewModal } from "@/components/film-preview-modal";
 import { HomeHeroVideo } from "@/components/home-hero-video";
@@ -499,7 +500,7 @@ export default function HomePage() {
             </div>
           </Reveal>
           <Reveal>
-            <ContactForm />
+            <ContactForm countryNames={countryNames} />
           </Reveal>
         </div>
       </section>

@@ -10,11 +10,13 @@ type Status = "idle" | "sending" | "sent" | "error" | "busy";
 type ValidatedField = "phone" | "email";
 
 
-export function ContactForm({ title = true }: { title?: boolean }) {
+export function ContactForm({ title = true, countryNames }: {
+  title?: boolean;
+  countryNames: Record<string, { ar: string; en: string }>;
+}) {
   const { language } = usePreferences();
   const text = useLocalized();
   const [country, setCountry] = useState("EG");
-  const names = new Intl.DisplayNames([language], { type: "region" });
   const [status, setStatus] = useState<Status>("idle");
   const [fieldErrors, setFieldErrors] = useState({ phone: false, email: false });
   const errorId = useId();
@@ -106,7 +108,7 @@ export function ContactForm({ title = true }: { title?: boolean }) {
             setFieldErrors(previous => ({ ...previous, phone: false }));
           }}>
             {Object.entries(callingCodes).map(([iso, code]) => (
-              <option key={iso} value={iso}>+{code} · {names.of(iso)}</option>
+              <option key={iso} value={iso}>+{code} · {countryNames[iso][language]}</option>
             ))}
           </select>
         </label>

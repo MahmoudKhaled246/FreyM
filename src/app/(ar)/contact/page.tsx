@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { ContactForm } from "@/components/contact-form";
+import { countryNames } from "@/lib/country-names";
 import { ContactMap } from "@/components/contact-map";
 import { FAQ } from "@/components/faq";
 import { PartnersMarquee } from "@/components/partners-marquee";
@@ -124,7 +125,7 @@ export default function ContactPage() {
       <section className="section section-muted">
         <div className="container contact-grid contact-grid-balanced">
           <Reveal className="contact-form-panel">
-            <ContactForm />
+            <ContactForm countryNames={countryNames} />
           </Reveal>
           <Reveal className="contact-side">
             <section className="about-copy contact-info-group">
