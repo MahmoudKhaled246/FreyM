@@ -172,30 +172,32 @@ export default function ContactPage() {
               </h2>
               <div className="social-links">
                 <a
-                  className="social-link social-facebook"
+                  className="social-link"
                   href={siteConfig.facebookUrl}
                   target="_blank"
-                  aria-label="Facebook"
-                  title="Facebook"
+                  rel="noopener noreferrer"
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="social-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M14 24V13h3.7l.6-4.3H14V6c0-1.2.4-2.1 2.2-2.1h2.3V.2A31 31 0 0 0 15.2 0C12 0 9.7 2 9.7 5.7v3H6V13h3.7v11H14Z" />
                   </svg>
+                  <span dir="ltr">Facebook</span>
+                  <ArrowUpRight className="social-arrow" size={18} aria-hidden="true" />
                 </a>
 
                 <a
-                  className="social-link social-linkedin"
+                  className="social-link"
                   href={siteConfig.linkedInUrl}
                   target="_blank"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
+                  rel="noopener noreferrer"
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="social-icon" viewBox="0 0 24 24" aria-hidden="true">
                     <path
                       fillRule="evenodd"
                       d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3V19ZM6.5 8.2A1.7 1.7 0 1 1 6.5 4.8a1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-4.6c0-1.1 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3h.1a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.5V19Z"
                     />
                   </svg>
+                  <span dir="ltr">LinkedIn</span>
+                  <ArrowUpRight className="social-arrow" size={18} aria-hidden="true" />
                 </a>
               </div>
             </section>
