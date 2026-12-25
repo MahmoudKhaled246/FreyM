@@ -3,7 +3,7 @@ import { createTransport } from "nodemailer";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { buildContactConfirmationEmail, buildContactEmail, CONTACT_LOGO_CID } from "@/lib/contact-email";
-import { isValidContactEmail, normalizeEgyptianMobile } from "@/lib/contact-validation";
+import { isValidContactEmail, normalizePhone } from "@/lib/contact-validation";
 import { common, services } from "@/lib/content";
 import { siteConfig } from "@/lib/seo";
 
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
   const service = services.find(({ slug }) => slug === fields.service);
   const language = submitted.language === "en" ? "en" : "ar";
   const requestId = submitted.requestId;
-  const phone = normalizeEgyptianMobile(fields.phone);
+  const phone = normalizePhone(fields.phone, typeof submitted.country === "string" ? submitted.country : "EG");
   if (!phone || !isValidContactEmail(fields.email)) {
     return Response.json({ ok: false, field: !phone ? "phone" : "email" }, { status: 400, headers });
   }

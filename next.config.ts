@@ -4,7 +4,7 @@ import { resolveSiteUrl } from "./src/lib/site-url.ts";
 const isSitesStaticExport = process.env.SITES_STATIC_EXPORT === "1";
 const isDev = process.env.NODE_ENV === "development";
 const canonicalUrl = new URL(resolveSiteUrl());
-const companyHosts = ["freymcompanygroup.com", "www.freymcompanygroup.com"];
+const companyHosts = ["freym-group.com", "www.freym-group.com"];
 const alternateHost = companyHosts.includes(canonicalUrl.hostname)
   ? companyHosts.find((host) => host !== canonicalUrl.hostname)
   : undefined;

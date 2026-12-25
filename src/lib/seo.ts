@@ -15,12 +15,12 @@ export const siteConfig = {
   email: common.email,
   phone: common.internationalPhone,
   facebookUrl: "https://www.facebook.com/profile.php?id=61583630713422",
-  linkedInUrl: "https://www.linkedin.com/company/frey-m-company-group/home/",
+  linkedInUrl: "https://www.linkedin.com/company/frey-m-company-group/",
 } as const;
 
 export const isIndexableDeployment =
   process.env.SITE_INDEXABLE !== "false" &&
-  (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production");
+  (!process.env.VERCEL_ENV || (process.env.VERCEL_ENV === "production" && process.env.SITE_INDEXABLE === "true"));
 
 export function absoluteUrl(path = "/") {
   return new URL(path, `${siteConfig.url}/`).toString();

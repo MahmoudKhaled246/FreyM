@@ -687,8 +687,8 @@ export const faqs = [
       "How can I request a quotation?",
     ),
     a: localize(
-      "أرسل تفاصيل مشروعك عبر نموذج التواصل وسيتواصل فريقنا معك لدراسة المتطلبات.",
-      "Send your project details through the contact form and our team will review the requirements with you.",
+      "اختر الخدمة المطلوبة في نموذج التواصل، واكتب موقع المشروع ونطاق الأعمال والموعد المتوقع للتنفيذ. يمكنك أيضًا إرسال التفاصيل إلى info@freym-group.com.",
+      "Select a service in the contact form and include the project location, scope of work and expected timeline. You can also email the details to info@freym-group.com.",
     ),
   },
   {

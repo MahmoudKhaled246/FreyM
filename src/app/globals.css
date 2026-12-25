@@ -3139,10 +3139,24 @@ img {
   font-size: 1.7rem;
 }
 
-.form-grid {
+.phone-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.phone-row label, .phone-row select, .phone-row input {
+  min-width: 0;
+}
+
+html[dir="rtl"] .phone-row label > span {
+  direction: rtl;
+}
+
+.contact-form .phone-row select {
+  padding-inline: 7px;
+  text-overflow: ellipsis;
 }
 
 .contact-form label {
@@ -4705,7 +4719,6 @@ a.contact-method:is(:focus-visible, :active) {
     width: 100%;
   }
 
-  .form-grid,
   .scope-grid {
     grid-template-columns: 1fr;
   }

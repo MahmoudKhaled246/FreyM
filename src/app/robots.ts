@@ -7,6 +7,10 @@ import {
 export const dynamic = "force-static";
 
 export default function robots(): MetadataRoute.Robots {
+  // Allow crawlers to see the noindex directive on the old public Vercel URL.
+  if (!isIndexableDeployment && process.env.VERCEL_ENV === "production") {
+    return { rules: { userAgent: "*", allow: "/", disallow: "/api/" } };
+  }
   if (!isIndexableDeployment) {
     return {
       rules: {

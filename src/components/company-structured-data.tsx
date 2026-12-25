@@ -1,3 +1,4 @@
+import { companyMap } from "@/lib/company-location";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 
 const structuredData = {
@@ -19,7 +20,7 @@ const structuredData = {
       publisher: { "@id": absoluteUrl("/#organization") },
     },
     {
-      "@type": "Organization",
+      "@type": "GeneralContractor",
       "@id": absoluteUrl("/#organization"),
       name: siteConfig.fullName,
       alternateName: [siteConfig.name, "FreyM", "Frey M", siteConfig.arabicName, "فري ام"],
@@ -27,7 +28,9 @@ const structuredData = {
       description: siteConfig.description,
       email: siteConfig.email,
       telephone: siteConfig.phone,
-      sameAs: [siteConfig.facebookUrl],
+      sameAs: [siteConfig.facebookUrl, siteConfig.linkedInUrl],
+      hasMap: companyMap.link,
+      areaServed: { "@type": "Country", name: "Egypt" },
       logo: {
         "@type": "ImageObject",
         url: absoluteUrl("/images/brand/frey-m-logo-adaptive.png"),
