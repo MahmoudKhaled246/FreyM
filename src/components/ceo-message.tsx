@@ -41,7 +41,7 @@ export function CEOMessageSection() {
         </Reveal>
         <Reveal className="ceo-portrait" delay={100}>
           <div className="ceo-portrait-frame">
-            <span className="ceo-portrait-index" aria-hidden="true">01</span>
+            <span className="ceo-portrait-brand" aria-hidden="true" />
             <LocalizedImage
               src={executiveLeader.image}
               alt={executiveLeader.name}

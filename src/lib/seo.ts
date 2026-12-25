@@ -7,7 +7,7 @@ import { resolveSiteUrl } from "@/lib/site-url";
 
 export const siteConfig = {
   name: "Frey-M",
-  fullName: "Frey-M Company Group",
+  fullName: "Frey-M Group",
   arabicName: "مجموعة فري إم",
   description:
     "مجموعة فري إم للمقاولات والهندسة في مصر: حلول متكاملة في التشييد والصيانة والتجهيزات الطبية والتوريدات والتصميم الداخلي.",
@@ -36,16 +36,16 @@ const pages: Record<string, PageSeo> = {
   "/": {
     title: {
       ar: "مجموعة فري إم | مقاولات وهندسة في مصر",
-      en: "Frey-M Company Group | Engineering and Contracting in Egypt",
+      en: "Frey-M Group | Engineering and Contracting in Egypt",
     },
     description: {
       ar: siteConfig.description,
-      en: "Frey-M Company Group delivers construction, facility maintenance, medical fit-out and general supplies for projects in Egypt.",
+      en: "Frey-M Group delivers construction, facility maintenance, medical fit-out and general supplies for projects in Egypt.",
     },
     image: "/images/field/foundation-site-a.webp",
   },
   "/about": {
-    title: { ar: "عن مجموعة فري إم", en: "About Frey-M Company Group" },
+    title: { ar: "عن مجموعة فري إم", en: "About Frey-M Group" },
     description: {
       ar: "تعرف على قصة مجموعة فري إم للمقاولات والهندسة، رؤيتنا وقيمنا وخبرات فريق القيادة في تنفيذ المشروعات داخل مصر.",
       en: "Meet the Frey-M leadership team and learn about the values and experience behind our engineering and contracting work in Egypt.",

@@ -78,7 +78,7 @@ export function Footer() {
           <T
             value={localize(
               "جميع الحقوق محفوظة © 2026 مجموعة فري إم للهندسة والمقاولات.",
-              "© 2026 Frey-M Company Group. All rights reserved.",
+              "© 2026 Frey-M Group. All rights reserved.",
             )}
           />
         </p>

@@ -28,8 +28,8 @@ function mailto(email: string) {
 
 function renderContactLogo(includeLogo: boolean) {
   return includeLogo
-    ? `<img src="cid:${CONTACT_LOGO_CID}" alt="Frey-M Company Group" width="88" height="88" style="display:block;margin:0 auto;width:88px;height:88px;border:0;color:#ffffff;font-size:13px;">`
-    : `<strong dir="ltr" style="display:block;color:#ffffff;font-size:26px;letter-spacing:2px;">FREY-M</strong><span dir="ltr" style="display:block;color:#d4a84f;font-size:12px;letter-spacing:1px;">COMPANY GROUP</span>`;
+    ? `<img src="cid:${CONTACT_LOGO_CID}" alt="Frey-M Group" width="88" height="88" style="display:block;margin:0 auto;width:88px;height:88px;border:0;color:#ffffff;font-size:13px;">`
+    : `<strong dir="ltr" style="display:block;color:#ffffff;font-size:26px;letter-spacing:2px;">Frey-M</strong><span dir="ltr" style="display:block;color:#d4a84f;font-size:12px;letter-spacing:1px;"> Group</span>`;
 }
 
 export function buildContactEmail(data: ContactEmailData, includeLogo: boolean) {
@@ -46,7 +46,7 @@ export function buildContactEmail(data: ContactEmailData, includeLogo: boolean) 
   const emailLink = mailto(data.email);
 
   const text = [
-    "FREY-M COMPANY GROUP | طلب تواصل جديد",
+    "Frey-M Group | طلب تواصل جديد",
     "",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
@@ -95,7 +95,7 @@ export function buildContactEmail(data: ContactEmailData, includeLogo: boolean) 
           <p style="margin:14px 0 0;text-align:center;color:#646b75;font-size:12px;">${escapeHtml(receivedAt)} · بتوقيت القاهرة</p>
         </td></tr>
         <tr><td align="center" bgcolor="#faf9f6" style="background-color:#faf9f6;border-top:1px solid #e5e1d9;padding:15px;color:#686d76;font-size:12px;line-height:1.7;">
-          <div dir="ltr" style="color:#865a16;font-weight:bold;letter-spacing:1px;">FREY-M COMPANY GROUP</div>
+          <div dir="ltr" style="color:#865a16;font-weight:bold;letter-spacing:1px;">Frey-M Group</div>
           <div>إشعار تلقائي من نموذج التواصل بالموقع الإلكتروني.</div>
         </td></tr>
       </table>
@@ -118,7 +118,7 @@ const confirmationCopy = {
   en: {
     subject: "We received your request | Frey-M",
     heading: "We received your request",
-    body: "Thank you for contacting Frey-M Company Group. Our team will get back to you as soon as possible.",
+    body: "Thank you for contacting Frey-M Group. Our team will get back to you as soon as possible.",
     serviceLabel: "Requested service",
     footer: "This is an automated confirmation from the Frey-M website.",
   },

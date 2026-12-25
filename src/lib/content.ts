@@ -25,14 +25,14 @@ export const navigation: NavigationItem[] = [
         href: "/about#values",
         label: localize("قيمنا ومبادئنا", "Values & principles"),
       },
-      {
-        href: "/about#leadership-message",
-        label: localize("رسالة الرئيس التنفيذي", "CEO message"),
-      },
       { href: "/about#why-us", label: localize("ما يميزنا", "Why Frey-M") },
       {
         href: "/about#companies",
         label: localize("شركات المجموعة", "Group companies"),
+      },
+      {
+        href: "/about#leadership-message",
+        label: localize("رسالة الرئيس التنفيذي", "CEO message"),
       },
     ],
   },
@@ -90,7 +90,7 @@ export const common = {
   contactUs: localize("تواصل معنا", "Contact us"),
   discoverMore: localize("اكتشف المزيد", "Discover more"),
   viewProject: localize("عرض تفاصيل المشروع", "View project details"),
-  email: "freymcompanygroup@gmail.com",
+  email: "info@freym-group.com",
   phone: "01227060667",
   internationalPhone: "+201227060667",
   address: localize(
@@ -579,11 +579,7 @@ export const newsItems = [
   },
   {
     slug: "standby-power",
-    image: "/images/field/electrical-panel-review.webp",
-    imageAlt: localize(
-      "فني يراجع لوحة توزيع كهربائية",
-      "Technician reviewing an electrical distribution panel",
-    ),
+    ...workPhotos.generator,
     tag: localize("حلول الطاقة", "Power systems"),
     title: localize(
       "رفع جاهزية أنظمة الديزل والطاقة الاحتياطية",
@@ -667,18 +663,18 @@ export const companies = [
 export const faqs = [
   {
     q: localize(
-      "ما هي مجموعة فري إم (Frey-M Company Group) وما خدماتها؟",
-      "What is Frey-M Company Group and what services does it provide?",
+      "ما هي مجموعة فري إم (Frey-M Group) وما خدماتها؟",
+      "What is Frey-M Group and what services does it provide?",
     ),
     a: localize(
       "مجموعة فري إم هي مجموعة للمقاولات والخدمات الهندسية مقرها في بركة السبع بمحافظة المنوفية، مصر. تشمل خدماتها التشييد والصيانة والتجهيزات الطبية والتوريدات العمومية والتصميم الداخلي واللاندسكيب.",
-      "Frey-M Company Group is a contracting and engineering group based in Berket El Sabaa, Menoufia, Egypt. Its services include construction, maintenance, medical fit-outs, general supplies, interior design and landscaping.",
+      "Frey-M Group is a contracting and engineering group based in Berket El Sabaa, Menoufia, Egypt. Its services include construction, maintenance, medical fit-outs, general supplies, interior design and landscaping.",
     ),
   },
   {
     q: localize(
       "أين يقع المقر الرئيسي لمجموعة فري إم؟",
-      "Where is Frey-M Company Group headquartered?",
+      "Where is Frey-M Group headquartered?",
     ),
     a: localize(
       "المقر الرئيسي لمجموعة فري إم في محافظة المنوفية، مركز بركة السبع، شارع مسجد الأبرار. يمكن التواصل مع المجموعة عبر صفحة التواصل بالموقع.",

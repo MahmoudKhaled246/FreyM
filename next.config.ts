@@ -23,6 +23,7 @@ try {
 // A non-nonce policy preserves the statically generated pages and Next.js
 // inline hydration scripts. External scripts, script event handlers, plugins,
 // and arbitrary third-party frames are not permitted.
+// Client navigation to Contact retains the initial document policy.
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
@@ -47,20 +48,13 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Content-Security-Policy", value: `${contentSecurityPolicy}; frame-src 'none'` },
+          { key: "Content-Security-Policy", value: `${contentSecurityPolicy}; frame-src https://www.google.com/maps/embed` },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)" },
           ...(!isDev ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }] : []),
         ],
       },
-      ...["/contact", "/en/contact"].map((source) => ({
-        source,
-        headers: [{
-          key: "Content-Security-Policy",
-          value: `${contentSecurityPolicy}; frame-src https://www.google.com`,
-        }],
-      })),
     ];
   },
   images: {

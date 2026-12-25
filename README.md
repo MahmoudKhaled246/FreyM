@@ -1,6 +1,6 @@
-# Frey M Company Group
+# Frey-M Group
 
-A faithful, responsive reconstruction of the supplied Frey M Company Group website references. The experience is Arabic-first and includes complete English localization, RTL/LTR layouts, persistent dark and light themes, accessible navigation, and restrained motion.
+A faithful, responsive reconstruction of the supplied Frey-M Group website references. The experience is Arabic-first and includes complete English localization, RTL/LTR layouts, persistent dark and light themes, accessible navigation, and restrained motion.
 
 ## Stack
 
@@ -77,7 +77,7 @@ The contact page lazy-loads the company’s Google Maps pin. The home and contac
    CONTACT_SMTP_HOST=smtp.hostinger.com
    CONTACT_SMTP_USER=info@freym-group.com
    CONTACT_SMTP_PASSWORD=your_hostinger_mailbox_password
-   CONTACT_TO_EMAIL=freym.inc@gmail.com
+   CONTACT_TO_EMAIL=info@freym-group.com
    ```
 
 3. Replace `info@freym-group.com` with the actual sending mailbox if it has a different name. Restart or redeploy Next.js, submit an enquiry from `/contact`, and verify receipt of the company email and the separate Arabic or English confirmation in the submitter's inbox. Replies to the company notification go to the address entered in the form.

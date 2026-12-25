@@ -136,7 +136,7 @@ export default function HomePage() {
                 <T
                   value={localize(
                     "تقدم مجموعة فري إم حلولًا متكاملة في المقاولات العامة والتشييد وإدارة المشروعات والتجهيزات الطبية والصيانة والتوريدات العمومية في مصر.",
-                    "Frey-M Company Group delivers integrated general contracting, construction, medical fit-outs, project management, maintenance and supplies in Egypt.",
+                    "Frey-M Group delivers integrated general contracting, construction, medical fit-outs, project management, maintenance and supplies in Egypt.",
                   )}
                 />
               </p>

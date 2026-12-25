@@ -84,9 +84,6 @@ export function ProjectCard({ project, index = 0 }: { project: Project; index?: 
         ) : (
           <VisualPlaceholder icon={Icon} label={project.tag} />
         )}
-        {project.image?.startsWith("/images/illustrations/") && (
-          <span className="illustration-label"><T value={{ ar: "صورة توضيحية", en: "Illustrative image" }} /></span>
-        )}
       </div>
       <div className="project-card-body">
         <span className="project-location"><T value={project.location} /></span>

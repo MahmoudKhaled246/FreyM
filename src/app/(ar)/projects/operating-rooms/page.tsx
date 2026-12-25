@@ -111,7 +111,6 @@ export default function ProjectDetailPage() {
             </div>
           </div>
         </Reveal>
-        <span className="illustration-label"><T value={localize("صورة توضيحية", "Illustrative image")} /></span>
       </section>
       <Breadcrumbs siteUrl={siteConfig.url} items={[
         { href: "/projects", label: localize("المشروعات", "Projects") },

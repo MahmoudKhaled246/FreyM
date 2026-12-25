@@ -34,9 +34,6 @@ export function PageHero({ image, eyebrow, title, body, className = "" }: { imag
         <h1><T value={title} /></h1>
         <p><T value={body} /></p>
       </Reveal>
-      {image?.startsWith("/images/illustrations/") && (
-        <span className="illustration-label"><T value={{ ar: "صورة توضيحية", en: "Illustrative image" }} /></span>
-      )}
     </section>
   );
 }

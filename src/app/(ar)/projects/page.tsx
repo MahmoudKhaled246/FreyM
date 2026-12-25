@@ -9,23 +9,83 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata("/projects");
 
 const fieldPhotos = [
-  ...Object.values(workPhotos).map(({ image, imageAlt }) => ({ image, alt: imageAlt })),
-  { image: "/images/field/elevator-team.webp", alt: localize("فريق العمل يتابع أعمالًا داخل منشأة", "Team visiting a facility") },
-  { image: "/images/field/electrical-team.webp", alt: localize("فريق فني يفحص لوحة كهربائية", "Technicians inspecting an electrical panel") },
-  { image: "/images/field/site-sign.webp", alt: localize("لوحة تعريف موقع العمل", "Project site sign") },
-  { image: "/images/field/electrical-maintenance.webp", alt: localize("فني ينفذ أعمال صيانة كهربائية", "Technician carrying out electrical maintenance") },
-  { image: "/images/field/electrical-panel-review.webp", alt: localize("مراجعة لوحة توزيع كهربائية", "Electrical distribution panel inspection") },
-  { image: "/images/field/site-supervision.webp", alt: localize("متابعة الأعمال الإنشائية بالموقع", "Construction site supervision") },
-  { image: "/images/field/demolition-site.webp", alt: localize("أعمال إزالة وتجهيز الموقع", "Site clearance and preparation") },
-  { image: "/images/field/structural-site.webp", alt: localize("أعمال تجهيز الهيكل الإنشائي", "Structural work in progress") },
-  { image: "/images/field/construction-crew.webp", alt: localize("فريق الموقع أثناء تنفيذ الأعمال", "Site crew at work") },
-  { image: "/images/field/foundation-site-a.webp", alt: localize("متابعة أعمال الأساسات", "Foundation work supervision") },
-  { image: "/images/field/foundation-site-b.webp", alt: localize("تجهيزات الأساسات بالموقع", "Foundation preparations on site") },
-  { image: "/images/field/structural-crew-a.webp", alt: localize("تنفيذ الشدات الخشبية", "Timber formwork installation") },
-  { image: "/images/field/structural-crew-b.webp", alt: localize("فريق الإنشاءات أثناء العمل", "Construction team at work") },
-  { image: "/images/field/structural-crew-c.webp", alt: localize("متابعة تنفيذ الأعمال الإنشائية", "Structural work supervision") },
-  { image: "/images/field/site-structure.webp", alt: localize("أعمال إنشائية جارية بالموقع", "Structural work underway") },
-  { image: "/images/field/building-exterior.webp", alt: localize("أعمال الموقع حول مبنى قائم", "Work around an existing building") },
+  { ...workPhotos.medicalFitout, caption: localize("تجهيز الغرف الطبية", "Medical room fit-outs") },
+  { ...workPhotos.operatingRoomInstallation, caption: localize("تشطيبات غرف العمليات", "Operating theatre finishes") },
+  { ...workPhotos.generator, caption: localize("تركيب مولدات الطاقة الاحتياطية", "Standby generator installation") },
+  { ...workPhotos.flooring, caption: localize("أعمال الأرضيات الداخلية", "Interior flooring") },
+  { ...workPhotos.roof, caption: localize("عزل أسطح المباني", "Roof waterproofing") },
+  { ...workPhotos.stairwell, caption: localize("تشطيب السلالم والمداخل", "Staircase and entrance finishes") },
+  { ...workPhotos.school, caption: localize("إحلال وصيانة مدرسة سروة الابتدائية الجديدة", "Sarewa primary school replacement and maintenance") },
+  {
+    image: "/images/field/elevator-team.webp",
+    imageAlt: localize("فريق العمل يتابع أعمالًا داخل منشأة", "Team visiting a facility"),
+    caption: localize("متابعة أعمال المصاعد", "Lift works supervision"),
+  },
+  {
+    image: "/images/field/electrical-team.webp",
+    imageAlt: localize("فريق فني يفحص لوحة كهربائية", "Technicians inspecting an electrical panel"),
+    caption: localize("الفحص الفني للوحات الكهرباء", "Electrical panel inspections"),
+  },
+  {
+    image: "/images/field/electrical-maintenance.webp",
+    imageAlt: localize("فني ينفذ أعمال صيانة كهربائية", "Technician carrying out electrical maintenance"),
+    caption: localize("صيانة لوحات التوزيع الكهربائية", "Distribution panel maintenance"),
+  },
+  {
+    image: "/images/field/site-supervision.webp",
+    imageAlt: localize("متابعة الأعمال الإنشائية بالموقع", "Construction site supervision"),
+    caption: localize("الإشراف على الأعمال الإنشائية", "Construction supervision"),
+  },
+  {
+    image: "/images/field/demolition-site.webp",
+    imageAlt: localize("أعمال إزالة وتجهيز الموقع", "Site clearance and preparation"),
+    caption: localize("أعمال الإزالة وتجهيز الموقع", "Demolition and site preparation"),
+  },
+  {
+    image: "/images/field/structural-site.webp",
+    imageAlt: localize("أعمال تجهيز الهيكل الإنشائي", "Structural work in progress"),
+    caption: localize("تجهيز الهياكل الخرسانية", "Concrete frame preparation"),
+  },
+  {
+    image: "/images/field/construction-crew.webp",
+    imageAlt: localize("فريق الموقع أثناء تنفيذ الأعمال", "Site crew at work"),
+    caption: localize("تنسيق الأعمال الميدانية", "Site coordination"),
+  },
+  {
+    image: "/images/field/foundation-site-a.webp",
+    imageAlt: localize("متابعة أعمال الأساسات", "Foundation work supervision"),
+    caption: localize("الإشراف على تنفيذ الأساسات", "Foundation supervision"),
+  },
+  {
+    image: "/images/field/foundation-site-b.webp",
+    imageAlt: localize("تجهيزات الأساسات بالموقع", "Foundation preparations on site"),
+    caption: localize("تجهيز القواعد الخرسانية", "Concrete footing preparation"),
+  },
+  {
+    image: "/images/field/structural-crew-a.webp",
+    imageAlt: localize("تنفيذ الشدات الخشبية", "Timber formwork installation"),
+    caption: localize("تنفيذ الشدات الخشبية", "Timber formwork installation"),
+  },
+  {
+    image: "/images/field/structural-crew-b.webp",
+    imageAlt: localize("فريق الإنشاءات أثناء العمل", "Construction team at work"),
+    caption: localize("أعمال النجارة المسلحة", "Structural formwork"),
+  },
+  {
+    image: "/images/field/structural-crew-c.webp",
+    imageAlt: localize("متابعة تنفيذ الأعمال الإنشائية", "Structural work supervision"),
+    caption: localize("الإشراف على أعمال الشدات", "Formwork supervision"),
+  },
+  {
+    image: "/images/field/site-structure.webp",
+    imageAlt: localize("أعمال إنشائية جارية بالموقع", "Structural work underway"),
+    caption: localize("تنفيذ الهيكل الخرساني", "Concrete frame construction"),
+  },
+  {
+    image: "/images/field/building-exterior.webp",
+    imageAlt: localize("أعمال الموقع حول مبنى قائم", "Work around an existing building"),
+    caption: localize("تجهيز محيط المباني القائمة", "Site works around existing buildings"),
+  },
 ];
 
 export default function ProjectsPage() {
@@ -69,14 +129,14 @@ export default function ProjectsPage() {
                 <div className="field-gallery-image">
                   <LocalizedImage
                     src={photo.image}
-                    alt={photo.alt}
+                    alt={photo.imageAlt}
                     fill
                     quality={90}
                     sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
                   />
                   <span>{String(index + 1).padStart(2, "0")}</span>
                 </div>
-                <figcaption><T value={photo.alt} /></figcaption>
+                <figcaption><T value={photo.caption} /></figcaption>
               </figure>
             ))}
           </div>
