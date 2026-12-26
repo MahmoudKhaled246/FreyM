@@ -51,12 +51,8 @@ export const navigation: NavigationItem[] = [
         label: localize("الصيانة والتشغيل", "Maintenance"),
       },
       {
-        href: "/projects#interiors",
-        label: localize("الديكورات والتشطيبات", "Décor & finishes"),
-      },
-      {
-        href: "/projects#supplies",
-        label: localize("التوريدات العمومية", "General supplies"),
+        href: "/projects#done",
+        label: localize("الأعمال المنفذة", "Completed projects"),
       },
       // { href: "/services#soil-dewatering", label: localize("تجفيف التربة ونزح المياه", "Soil dewatering") },
     ],
