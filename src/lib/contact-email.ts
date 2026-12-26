@@ -56,7 +56,7 @@ export function buildContactEmail(data: ContactEmailData, includeLogo: boolean) 
     "",
     data.details,
     "",
-    "للرد على العميل، استخدم Reply في برنامج البريد.",
+    "للرد على العميل، أرسل رسالة جديدة إلى بريده الإلكتروني المذكور أعلاه.",
   ].join("\n");
 
   // Tables and inline styles keep the message readable in email clients, not

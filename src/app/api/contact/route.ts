@@ -140,7 +140,6 @@ export async function POST(request: Request) {
     socketTimeout: 10000,
   });
   const from = { name: "Frey-M Website", address: user };
-  // Only the customer confirmation embeds the logo during the plain-text test.
   const logoAttachments = readFile(join(process.cwd(), "public", "images", "brand", "frey-m-logo-adaptive.png"))
     .then((logo) => [{
       filename: "frey-m-logo.png",
@@ -151,16 +150,18 @@ export async function POST(request: Request) {
     }], () => []);
 
   const sent = (async () => {
-    const { text } = buildContactEmail({
+    const attachments = await logoAttachments;
+    const message = buildContactEmail({
       ...fields,
       service: service.title,
       receivedAt: new Date(now),
-    }, false);
+    }, attachments.length > 0);
     const info = await transporter.sendMail({
       from,
       to: process.env.CONTACT_TO_EMAIL || common.email,
       subject: `Frey-M website enquiry | ${service.title.en}`,
-      text,
+      ...message,
+      attachments,
     });
     if (!info.accepted.length) throw new Error("SMTP rejected the contact recipient");
   })();
