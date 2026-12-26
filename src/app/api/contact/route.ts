@@ -159,7 +159,6 @@ export async function POST(request: Request) {
     const info = await transporter.sendMail({
       from,
       to: process.env.CONTACT_TO_EMAIL || common.email,
-      replyTo: { name: fields.name, address: fields.email },
       subject: `Frey-M website enquiry | ${service.title.en}`,
       text,
     });
