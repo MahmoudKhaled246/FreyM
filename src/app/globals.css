@@ -4742,6 +4742,36 @@ a.contact-method:is(:focus-visible, :active) {
   }
 }
 
+/* Show the opening frame before desktop video playback starts. */
+@media (min-width: 901px) {
+  .home-hero::before {
+    display: block;
+    background-image: url("/images/heroes/frey-m-hero-start.webp");
+    background-position: 68% center;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1279px) {
+  .home-hero:lang(ar) .lead {
+    min-height: 3lh;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1040px) {
+  .home-hero:lang(ar) h1 {
+    font-size: 4.5vw;
+  }
+
+  .home-hero:lang(ar) .home-hero-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .home-hero:lang(ar) .button-row {
+    display: grid;
+  }
+}
+
 /* Keep the Arabic hero rows stable while the Cairo webfont loads. */
 @media (max-width: 640px) {
   .home-hero:lang(ar) h1 {
