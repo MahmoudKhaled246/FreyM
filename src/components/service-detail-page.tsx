@@ -84,11 +84,12 @@ export function ServiceDetailPage({ slug, language }: { slug: string; language: 
       </section>
       <section className="section">
         <div className="container">
-          <SectionHeading title={localize("خدمات أخرى", "Other services")} />
+          <SectionHeading title={localize("خدمات أخرى وسابقة الأعمال", "Other services and experience")} />
           <ul className="related-service-links">
             {services.filter((item) => item.slug !== slug).map((item) => (
               <li key={item.slug}><Link href={`/services/${item.slug}`}><T value={item.title} /></Link></li>
             ))}
+            <li><Link href="/profile"><T value={localize("تصفح سابقة الأعمال حسب المحافظة", "Browse past work by governorate")} /></Link></li>
           </ul>
         </div>
       </section>

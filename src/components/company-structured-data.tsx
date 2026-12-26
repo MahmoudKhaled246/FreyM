@@ -1,4 +1,5 @@
 import { companyMap } from "@/lib/company-location";
+import { services } from "@/lib/content";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 
 const structuredData = {
@@ -30,7 +31,30 @@ const structuredData = {
       telephone: siteConfig.phone,
       sameAs: [siteConfig.facebookUrl, siteConfig.linkedInUrl],
       hasMap: companyMap.link,
-      areaServed: { "@type": "Country", name: "Egypt" },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        opens: "09:00",
+        closes: "17:00",
+      },
+      areaServed: [
+        { "@type": "City", name: "بركة السبع" },
+        { "@type": "AdministrativeArea", name: "المنوفية" },
+        { "@type": "Country", name: "Egypt" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "خدمات فري إم",
+        itemListElement: services.map(({ slug, title }) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            "@id": absoluteUrl(`/services/${slug}#service`),
+            name: title.ar,
+            alternateName: title.en,
+          },
+        })),
+      },
       logo: {
         "@type": "ImageObject",
         url: absoluteUrl("/images/brand/frey-m-logo-adaptive.png"),

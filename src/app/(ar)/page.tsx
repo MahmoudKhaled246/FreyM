@@ -40,17 +40,22 @@ import {
 
 const stats = [
   {
-    value: 890,
-    label: localize("مشروع قيد التنفيذ", "Projects in delivery"),
+    value: 8,
+    prefix: "",
+    label: localize("مشروعات قيد التنفيذ", "Projects in progress"),
   },
   {
-    value: 789,
-    label: localize("مشروع منجز بنجاح", "Successfully delivered"),
+    value: 332,
+    prefix: "",
+    label: localize("بند أعمال في سجلنا", "Work archive entries"),
   },
-  { value: 485, label: localize("عميل ومؤسسة معتمدة", "Trusted clients") },
+  {
+    value: 60,
+    label: localize("منشأة وجهة خدمناها", "Facilities and organizations served"),
+  },
   {
     value: 8,
-    label: localize("سنوات الخبرة والتراكم", "Years of combined expertise"),
+    label: localize("سنوات خبرة", "Years of experience"),
   },
 ];
 
@@ -136,8 +141,8 @@ export default function HomePage() {
               <p className="lead">
                 <T
                   value={localize(
-                    "تقدم مجموعة فري إم حلولًا متكاملة في المقاولات العامة والتشييد وإدارة المشروعات والتجهيزات الطبية والصيانة والتوريدات العمومية في مصر.",
-                    "Frey-M Group delivers integrated general contracting, construction, medical fit-outs, project management, maintenance and supplies in Egypt.",
+                    "مجموعة فري إم شركة مقاولات مقرها بركة السبع بالمنوفية، متخصصة في التشييد وإدارة المشروعات والتجهيزات الطبية والصيانة والتوريدات في مصر.",
+                    "Based in Berket El Sabaa, Menoufia, Frey-M Group provides construction, project management, medical fit-outs, maintenance and supplies in Egypt.",
                   )}
                 />
               </p>

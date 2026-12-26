@@ -11,10 +11,10 @@ type ServiceDetails = {
 
 export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
   construction: {
-    title: localize("شركة تشييد ومقاولات عامة في مصر", "Construction & General Contracting in Egypt"),
+    title: localize("شركة تشييد ومقاولات عامة في المنوفية", "Construction & General Contracting in Menoufia"),
     description: localize(
-      "خدمات المقاولات العامة والتشييد في مصر، من المباني الخرسانية والسكنية والتجارية إلى أعمال الطرق والبنية التحتية. اطلب استشارة من فري إم.",
-      "General contracting in Egypt for concrete structures, residential and commercial buildings, public facilities, roads and infrastructure."
+      "فري إم للمقاولات العامة في بركة السبع بالمنوفية. تعرف على أعمال المباني السكنية والتجارية والمنشآت الخرسانية والطرق والبنية التحتية واطلب عرض سعر.",
+      "Based in Berket El Sabaa, Menoufia, Frey-M builds residential and commercial properties, public facilities, roads and infrastructure in Egypt."
     ),
     overview: localize(
       "تقدم مجموعة فري إم أعمال التشييد للمباني السكنية والتجارية والمنشآت العامة والخدمية، إلى جانب مشروعات البنية التحتية. ويبدأ تحديد نطاق التنفيذ بمراجعة الرسومات ومتطلبات الموقع والمواصفات، بما يتيح التنسيق بين الأعمال الإنشائية والمعمارية والتشطيبات خلال مراحل المشروع.",
@@ -115,10 +115,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     ],
   },
   interiors: {
-    title: localize("التصميم الداخلي والديكور والتشطيبات في مصر", "Interior Design & Finishing in Egypt"),
+    title: localize("التصميم الداخلي والديكور والتشطيبات في المنوفية", "Interior Design & Finishing in Menoufia"),
     description: localize(
-      "خدمات التصميم الداخلي والتشطيبات والديكور والواجهات للمباني السكنية والمنشآت العامة، مع مراعاة طبيعة استخدام كل مساحة.",
-      "Interior design, décor, residential finishing and façade services for buildings and public facilities in Egypt, tailored to how each space is used."
+      "تعرف على خدمات فري إم بالمنوفية في التصميم الداخلي وتشطيب الوحدات السكنية والمنشآت العامة، من اختيار الخامات إلى تنسيق الديكور والواجهات.",
+      "Explore interior design and finishing services from Frey-M in Menoufia, from material selection to interiors and façades for homes and public buildings."
     ),
     overview: localize(
       "تراعي أعمال التصميم الداخلي والتشطيبات لدى فري إم الوظائف المطلوبة لكل مساحة، سواء كانت وحدة سكنية أو منشأة خدمية أو مبنى حكوميًا. وتشمل دراسة متطلبات الاستخدام واختيار الخامات والتشطيبات والتنسيق بين التصميم الداخلي والواجهات الخارجية بما يناسب المشروع.",

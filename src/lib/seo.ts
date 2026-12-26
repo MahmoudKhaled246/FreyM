@@ -10,7 +10,7 @@ export const siteConfig = {
   fullName: "Frey-M Group",
   arabicName: "مجموعة فري إم",
   description:
-    "مجموعة فري إم للمقاولات والهندسة في مصر: حلول متكاملة في التشييد والصيانة والتجهيزات الطبية والتوريدات والتصميم الداخلي.",
+    "مجموعة فري إم شركة مقاولات وهندسة مقرها بركة السبع بالمنوفية. استعرض مشروعاتنا في التشييد والتشطيبات وتجهيز المستشفيات والصيانة والتوريدات في مصر.",
   url: resolveSiteUrl(),
   email: common.email,
   phone: common.internationalPhone,
@@ -35,17 +35,17 @@ type PageSeo = {
 const pages: Record<string, PageSeo> = {
   "/": {
     title: {
-      ar: "مجموعة فري إم | مقاولات وهندسة في مصر",
-      en: "Frey-M Group | Engineering and Contracting in Egypt",
+      ar: "شركة مقاولات وإنشاءات في المنوفية، مصر",
+      en: "Frey-M Group | Construction Company in Menoufia, Egypt",
     },
     description: {
       ar: siteConfig.description,
-      en: "Frey-M Group delivers construction, facility maintenance, medical fit-out and general supplies for projects in Egypt.",
+      en: "Explore construction, interior finishing, hospital fit-out and maintenance projects by Frey-M Group, a contractor based in Berket El Sabaa, Menoufia, Egypt.",
     },
     image: "/images/field/foundation-site-a.webp",
   },
   "/about": {
-    title: { ar: "عن مجموعة فري إم", en: "About Frey-M Group" },
+    title: { ar: "عن مجموعة فري إم للهندسة والمقاولات بالمنوفية", en: "About Our Engineering Group in Menoufia" },
     description: {
       ar: "تعرف على قصة مجموعة فري إم للمقاولات والهندسة، رؤيتنا وقيمنا وخبرات فريق القيادة في تنفيذ المشروعات داخل مصر.",
       en: "Meet the Frey-M leadership team and learn about the values and experience behind our engineering and contracting work in Egypt.",
@@ -53,10 +53,10 @@ const pages: Record<string, PageSeo> = {
     image: "/images/field/building-exterior.webp",
   },
   "/contact": {
-    title: { ar: "تواصل مع مجموعة فري إم", en: "Contact Frey-M" },
+    title: { ar: "تواصل مع فري إم في بركة السبع، المنوفية", en: "Contact Our Berket El Sabaa Office in Menoufia" },
     description: {
-      ar: "تواصل مع مجموعة فري إم لطلب استشارة أو عرض سعر لمشروعات المقاولات والتشييد والصيانة والتجهيزات الطبية والتوريدات.",
-      en: "Ask Frey-M for a consultation or quote for construction, maintenance, medical fit-out or general supplies in Egypt.",
+      ar: "اعرف عنوان فري إم في شارع مسجد الأبرار ببركة السبع ومواعيد العمل، أو أرسل تفاصيل مشروعك لطلب استشارة أو عرض سعر.",
+      en: "Find our office on Al Abrar Mosque Street in Berket El Sabaa, check opening hours or send your project details to Frey-M for a quote.",
     },
     image: "/images/illustrations/engineering-consultation.webp",
   },

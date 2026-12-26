@@ -392,6 +392,7 @@ img {
 }
 
 .topbar-marquee {
+  contain: paint;
   min-width: 0;
   flex: 1;
   overflow: hidden;
@@ -462,6 +463,8 @@ img {
 }
 
 .control-row {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   flex: 0 0 auto;
