@@ -9,12 +9,20 @@ import "@/app/globals.css";
 
 export const siteMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  applicationName: siteConfig.name,
+  applicationName: siteConfig.fullName,
   title: { template: `%s | ${siteConfig.name}`, default: siteConfig.fullName },
   authors: [{ name: siteConfig.fullName, url: siteConfig.url }],
   creator: siteConfig.fullName,
   publisher: siteConfig.fullName,
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512x512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: { url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" },
+  },
   robots: isIndexableDeployment
     ? {
         index: true,

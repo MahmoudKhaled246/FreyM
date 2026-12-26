@@ -187,7 +187,7 @@ export function createPageMetadata(
       title: socialTitle,
       description,
       url: canonical,
-      siteName: siteConfig.name,
+      siteName: siteConfig.fullName,
       locale: language === "ar" ? "ar_EG" : "en_US",
       alternateLocale: language === "ar" ? "en_US" : "ar_EG",
       type: path.startsWith("/news/") ? "article" : "website",

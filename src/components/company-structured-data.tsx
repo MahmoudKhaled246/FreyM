@@ -8,11 +8,11 @@ const structuredData = {
       "@type": "WebSite",
       "@id": absoluteUrl("/#website"),
       url: absoluteUrl("/"),
-      name: siteConfig.name,
+      name: siteConfig.fullName,
       alternateName: [
+        siteConfig.name,
         "FreyM",
         "Frey M",
-        siteConfig.fullName,
         siteConfig.arabicName,
         "فري ام",
       ],
