@@ -17,8 +17,8 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
       "Based in Berket El Sabaa, Menoufia, Frey-M builds residential and commercial properties, public facilities, roads and infrastructure in Egypt."
     ),
     overview: localize(
-      "تقدم مجموعة فري إم أعمال التشييد للمباني السكنية والتجارية والمنشآت العامة والخدمية، إلى جانب مشروعات البنية التحتية. ويبدأ تحديد نطاق التنفيذ بمراجعة الرسومات ومتطلبات الموقع والمواصفات، بما يتيح التنسيق بين الأعمال الإنشائية والمعمارية والتشطيبات خلال مراحل المشروع.",
-      "Frey-M delivers construction services for residential, commercial and public buildings as well as infrastructure. Defining the delivery scope starts with reviewing drawings, site constraints and specifications so that structural, architectural and finishing works can be coordinated throughout the project."
+      "تنفذ مجموعة فري إم، ومقرها بركة السبع بمحافظة المنوفية، أعمال تشييد المباني السكنية والتجارية والمنشآت العامة ومشروعات البنية التحتية. نراجع الرسومات ومواصفات المشروع وظروف الموقع لتحديد نطاق الأعمال الإنشائية والمعمارية والتشطيبات وترتيب مراحل التنفيذ.",
+      "Based in Berket El Sabaa, Menoufia, Frey-M builds homes, commercial buildings, public facilities and infrastructure. We review the drawings, site conditions and specifications to plan the sequence of structural work, architectural work and finishing."
     ),
     planning: localize(
       "لمناقشة المشروع، أرسل موقعه ونوع المنشأة والمساحة التقريبية والرسومات أو جدول الكميات المتاح، مع توضيح المرحلة الحالية والموعد المستهدف للتنفيذ. تساعد هذه البيانات على تحديد الأعمال المطلوبة وإعداد عرض يتناسب مع نطاق المشروع.",

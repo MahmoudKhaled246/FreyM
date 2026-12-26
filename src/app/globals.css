@@ -4077,14 +4077,6 @@ a.contact-method:is(:focus-visible, :active) {
     display: none;
   }
 
-  .mobile-nav-group>summary>a {
-    min-width: 0;
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
   .mobile-menu nav>a span,
   .mobile-nav-group>summary span {
     color: var(--primary);
@@ -4747,6 +4739,36 @@ a.contact-method:is(:focus-visible, :active) {
     flex-direction: column;
     text-align: center;
     align-items: center;
+  }
+}
+
+/* Keep the Arabic hero rows stable while the Cairo webfont loads. */
+@media (max-width: 640px) {
+  .home-hero:lang(ar) h1 {
+    font-size: min(10.8vw, 4.1rem);
+  }
+
+  .home-hero:lang(ar) .lead {
+    min-height: 3lh;
+  }
+}
+
+@media (max-width: 425px) {
+  .home-hero:lang(ar) .home-hero-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
+@media (max-width: 405px) {
+  .home-hero:lang(ar) .button-row {
+    display: grid;
+  }
+}
+
+@media (max-width: 350px) {
+  .home-hero:lang(ar) .lead {
+    min-height: 4lh;
   }
 }
 

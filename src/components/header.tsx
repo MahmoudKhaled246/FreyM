@@ -280,17 +280,14 @@ export function Header() {
                   key={item.href}
                 >
                   <summary>
-                    <Link
-                      href={item.href}
-                      onClick={(event) => event.stopPropagation()}
-                      onNavigate={() => setOpen(false)}
-                    >
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <T value={item.label} />
-                    </Link>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <T value={item.label} />
                     <ChevronDown size={17} />
                   </summary>
                   <div className="mobile-submenu">
+                    {!item.children.some((child) => child.href === item.href) && (
+                      <Link href={item.href}><T value={item.label} /></Link>
+                    )}
                     {item.children.map((child) => (
                       <ChildLink key={child.href} href={nativeProjectLinks ? child.href.replace("/projects", currentPath) : child.href}>
                         <T value={child.label} />

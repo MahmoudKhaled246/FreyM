@@ -103,7 +103,7 @@ export function ContactForm({ title = true, countryNames }: {
       <div className="phone-row" dir="ltr">
         <label>
           <span>{text(localize("كود الدولة", "Country code"))}</span>
-          <select name="country" value={country} onChange={(event) => {
+          <select name="country" autoComplete="country" value={country} onChange={(event) => {
             setCountry(event.currentTarget.value);
             setFieldErrors(previous => ({ ...previous, phone: false }));
           }}>
