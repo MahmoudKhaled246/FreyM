@@ -1,5 +1,5 @@
 import { companyMap } from "@/lib/company-location";
-import { services } from "@/lib/content";
+import { executiveLeader, services } from "@/lib/content";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 
 const structuredData = {
@@ -27,6 +27,15 @@ const structuredData = {
       alternateName: [siteConfig.name, "FreyM", "Frey M", siteConfig.arabicName, "فري ام"],
       url: absoluteUrl("/"),
       description: siteConfig.description,
+      founder: {
+        "@type": "Person",
+        "@id": absoluteUrl("/about#leadership-message"),
+        name: executiveLeader.name.ar.trim(),
+        alternateName: executiveLeader.name.en,
+        jobTitle: executiveLeader.role.ar,
+        image: absoluteUrl(executiveLeader.image),
+        worksFor: { "@id": absoluteUrl("/#organization") },
+      },
       email: siteConfig.email,
       telephone: siteConfig.phone,
       sameAs: [siteConfig.facebookUrl, siteConfig.linkedInUrl],
@@ -74,7 +83,7 @@ const structuredData = {
         "@type": "ContactPoint",
         telephone: siteConfig.phone,
         email: siteConfig.email,
-        contactType: "customer service",
+        contactType: "business enquiries",
         availableLanguage: ["Arabic", "English"],
       },
     },

@@ -1157,14 +1157,6 @@ img {
   background: var(--primary-strong);
 }
 
-.film-modal-video {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  border-radius: inherit;
-}
-
 .home-hero .hero-stat {
   padding: 0 17px;
   border-inline-start: 1px solid rgba(255, 255, 255, 0.12);
@@ -1418,7 +1410,8 @@ img {
 
 .video-player {
   position: relative;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background: #030405;
   border-radius: 11px;
@@ -1428,7 +1421,7 @@ img {
 .video-player::after {
   content: "";
   position: absolute;
-  inset: 52% 0 0;
+  inset: 70% 0 0;
   pointer-events: none;
   background: linear-gradient(180deg, transparent, rgba(2, 3, 5, 0.78));
 }
@@ -1446,8 +1439,8 @@ img {
   z-index: 3;
   top: 50%;
   left: 50%;
-  width: clamp(68px, 8vw, 88px);
-  height: clamp(68px, 8vw, 88px);
+  width: clamp(46px, 7vw, 76px);
+  height: clamp(46px, 7vw, 76px);
   display: grid;
   place-items: center;
   transform: translate(-50%, -50%);
@@ -1482,11 +1475,11 @@ img {
   z-index: 4;
   inset-inline: clamp(10px, 2vw, 20px);
   bottom: clamp(10px, 2vw, 18px);
-  min-height: 52px;
-  padding: 8px 10px;
+  padding: 3px 14px 9px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 0 10px;
   color: #fff;
   background: rgba(9, 12, 17, 0.74);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1513,6 +1506,22 @@ img {
     background-color 160ms ease;
 }
 
+.video-controls > button:first-child {
+  color: #111;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+.video-controls input {
+  touch-action: none;
+  height: 28px;
+}
+
+.video-controls :focus-visible {
+  outline: 2px solid var(--primary-strong);
+  outline-offset: 2px;
+}
+
 .video-control-button:hover {
   color: var(--primary-strong);
   background: rgba(255, 255, 255, 0.08);
@@ -1527,6 +1536,7 @@ img {
 }
 
 .video-progress {
+  order: -1;
   --video-progress: 0%;
   width: 100%;
   min-width: 60px;
@@ -1581,6 +1591,7 @@ img {
 }
 
 .video-volume-control {
+  margin-left: auto;
   flex: 0 0 auto;
   display: flex;
   align-items: center;
@@ -4425,12 +4436,14 @@ a.contact-method:is(:focus-visible, :active) {
   }
 
   .video-controls {
-    gap: 5px;
-    padding: 6px;
+    gap: 0 5px;
+    inset-inline: 5px;
+    bottom: 5px;
+    padding: 0 6px 5px;
   }
 
-  .video-time {
-    display: none;
+  .video-center-play {
+    top: 36%;
   }
 
   .video-control-button {
@@ -4439,7 +4452,7 @@ a.contact-method:is(:focus-visible, :active) {
   }
 
   .video-volume {
-    width: 54px;
+    width: clamp(30px, 13vw, 64px);
   }
 
   .about-visual {

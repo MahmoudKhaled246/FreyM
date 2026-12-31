@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { VideoPlayer } from "@/components/video-player";
 import Image from "next/image";
 import { Play, X } from "lucide-react";
 import { filmModalPlaybackEvent } from "@/components/home-hero-video";
@@ -13,7 +14,6 @@ export function FilmPreviewModal() {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const { language } = usePreferences();
   const isArabic = language === "ar";
 
@@ -27,18 +27,15 @@ export function FilmPreviewModal() {
 
     const frame = requestAnimationFrame(() => {
       closeRef.current?.focus();
-      videoRef.current?.play().catch(() => {
-        // The visible video controls allow playback if the browser blocks autoplay.
-      });
     });
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape" && !document.fullscreenElement) setOpen(false);
       if (event.key !== "Tab") return;
 
       const dialog = closeRef.current?.closest<HTMLElement>("[role='dialog']");
       const focusable = dialog?.querySelectorAll<HTMLElement>(
-        "button, video[controls]",
+        "button, input:enabled",
       );
       if (!focusable?.length) return;
       const first = focusable[0];
@@ -112,18 +109,7 @@ export function FilmPreviewModal() {
               >
                 <X size={24} />
               </button>
-              <video
-                ref={videoRef}
-                className="film-modal-video"
-                autoPlay
-                controls
-                playsInline
-                preload="metadata"
-                tabIndex={0}
-                poster={filmPoster}
-              >
-                <source src="/videos/Main%20Video.mp4" type="video/mp4" />
-              </video>
+              <VideoPlayer poster={filmPoster} />
             </div>
           </div>,
           document.body,

@@ -11,10 +11,10 @@ type ServiceDetails = {
 
 export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
   construction: {
-    title: localize("شركة تشييد ومقاولات عامة في المنوفية", "Construction & General Contracting in Menoufia"),
+    title: localize("المقاولات العامة وتشييد المباني في المنوفية", "General Contracting & Construction in Menoufia"),
     description: localize(
-      "فري إم للمقاولات العامة في بركة السبع بالمنوفية. تعرف على أعمال المباني السكنية والتجارية والمنشآت الخرسانية والطرق والبنية التحتية واطلب عرض سعر.",
-      "Based in Berket El Sabaa, Menoufia, Frey-M builds residential and commercial properties, public facilities, roads and infrastructure in Egypt."
+      "من مقرنا في بركة السبع بالمنوفية ننفذ أعمال البناء والطرق والبنية التحتية. أرسل الرسومات وجدول الكميات لطلب عرض سعر من فري إم.",
+      "Request a construction quote from Frey-M in Berket El Sabaa, Menoufia, for residential buildings, commercial premises, roads or infrastructure in Egypt."
     ),
     overview: localize(
       "تنفذ مجموعة فري إم، ومقرها بركة السبع بمحافظة المنوفية، أعمال تشييد المباني السكنية والتجارية والمنشآت العامة ومشروعات البنية التحتية. نراجع الرسومات ومواصفات المشروع وظروف الموقع لتحديد نطاق الأعمال الإنشائية والمعمارية والتشطيبات وترتيب مراحل التنفيذ.",
@@ -26,6 +26,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     ),
     projectSlugs: ["operating-rooms"],
     faqs: [
+      {
+        q: localize("هل يمكن طلب عرض سعر لمبنى قيد الإنشاء؟", "Can I request a quote for a partially built property?"),
+        a: localize("نعم، وضّح ما تم تنفيذه وأرفق صور الموقع والرسومات المتاحة. حدّد البنود المتبقية، مثل استكمال الهيكل الخرساني أو بدء التشطيبات.", "Yes. Share site photos and available drawings, describe completed work and list the remaining items, such as concrete work or interior finishes."),
+      },
       {
         q: localize("ما أنواع المشروعات التي تنفذها فري إم للمقاولات؟", "What types of construction projects does Frey-M undertake?"),
         a: localize("تقدم فري إم خدمات تشييد المباني السكنية والتجارية والمنشآت العامة والخدمية وأعمال البنية التحتية والطرق في مصر.", "Frey-M provides construction services for residential, commercial, public and service buildings, as well as infrastructure and roads in Egypt."),
@@ -39,8 +43,8 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
   medical: {
     title: localize("تجهيز المستشفيات وغرف العمليات في مصر", "Hospital & Operating Room Fit-Outs in Egypt"),
     description: localize(
-      "تجهيز المستشفيات وغرف العمليات ووحدات العناية المركزة وشبكات الغازات الطبية والأنظمة الكهروميكانيكية ضمن خدمات فري إم.",
-      "Hospital and medical facility fit-outs in Egypt, including operating rooms, intensive-care units, medical gas networks and electromechanical systems."
+      "تجهز فري إم غرف العمليات ووحدات العناية المركزة في مصر. استعرض مشروعاتنا وتعرّف على أعمال الغازات الطبية والتجهيزات الكهروميكانيكية.",
+      "Explore Frey-M hospital fit-outs in Egypt, from operating rooms and intensive care units to medical gas networks and electromechanical systems."
     ),
     overview: localize(
       "تجمع أعمال التجهيز الطبي بين متطلبات الفراغ المعماري والأنظمة الكهروميكانيكية واحتياجات التشغيل. تشمل خدمات فري إم تجهيز غرف العمليات المعقمة ووحدات العناية المركزة وشبكات الغازات الطبية، مع تنسيق الواجهات بين هذه الأنظمة والتجهيزات المطلوبة للمنشأة.",
@@ -53,6 +57,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     projectSlugs: ["operating-rooms", "icu", "autoclave", "blood-bank"],
     faqs: [
       {
+        q: localize("ما البيانات المطلوبة لتجديد غرفة عمليات قائمة؟", "What information helps you assess an operating room renovation?"),
+        a: localize("أرسل مخطط الغرفة وقائمة التجهيزات التي ستبقى في الخدمة، وحدّد الأنظمة المطلوب تحديثها والفترات المتاحة للعمل داخل المستشفى.", "Share the room layout, equipment to retain, systems to upgrade and the hours available for work inside the hospital."),
+      },
+      {
         q: localize("هل تقدم فري إم خدمات تجهيز غرف العمليات والمستشفيات؟", "Does Frey-M provide operating room and hospital fit-outs?"),
         a: localize("نعم، تشمل خدمات فري إم تجهيز غرف العمليات ووحدات العناية المركزة وشبكات الغازات الطبية والأنظمة الكهروميكانيكية للمنشآت الطبية.", "Yes. Frey-M provides operating room and intensive-care unit fit-outs, medical gas networks and electromechanical systems for medical facilities."),
       },
@@ -63,10 +71,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     ],
   },
   supplies: {
-    title: localize("التوريدات العمومية والهندسية والطبية في مصر", "Engineering, Industrial & Medical Supplies in Egypt"),
+    title: localize("التوريدات العمومية والهندسية والطبية في مصر", "General, Engineering & Medical Supplies in Egypt"),
     description: localize(
-      "توريدات هندسية وصناعية وطبية للمؤسسات في مصر، تشمل أنظمة الطاقة والمولدات والتجهيزات العامة والمستلزمات الطبية وفق متطلبات المشروع.",
-      "General, engineering, industrial and medical supplies in Egypt, including power systems, generators and equipment for institutional clients."
+      "اطلب عرض توريد من فري إم للمعدات الهندسية والطبية ومعدات الطاقة في مصر. حدّد المواصفات والكميات وموقع التسليم واحتياجات التركيب.",
+      "Request a quote for engineering, medical or power equipment in Egypt. Share specifications, quantities, delivery location and installation needs with Frey-M."
     ),
     overview: localize(
       "تشمل التوريدات العمومية لدى فري إم احتياجات المؤسسات والقطاعات الخدمية من المعدات الهندسية والصناعية والتجهيزات الطبية وأنظمة الطاقة. ويتوقف اختيار المعدات على المواصفات المعتمدة والسعة المطلوبة وظروف التشغيل والتوافق مع التجهيزات الموجودة في موقع الاستخدام.",
@@ -79,6 +87,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     projectSlugs: ["blood-bank", "generator"],
     faqs: [
       {
+        q: localize("كيف أوضح الفرق بين التوريد فقط والتوريد مع التركيب؟", "How do I specify supply only or supply and installation?"),
+        a: localize("أمام كل بند في جدول الكميات، اذكر إن كان المطلوب التسليم فقط أم التركيب والتشغيل أيضًا. أضف موقع التسليم وأي قيود على دخول المعدات.", "Mark each item for delivery only or for installation and commissioning as well. Include delivery addresses and any site access restrictions."),
+      },
+      {
         q: localize("ما أنواع التوريدات التي توفرها فري إم؟", "What types of supplies does Frey-M provide?"),
         a: localize("تشمل التوريدات المعدات الهندسية والصناعية والتجهيزات والمستلزمات الطبية وأنظمة الطاقة والمولدات وفق مواصفات المشروع.", "Supplies include engineering and industrial equipment, medical equipment and supplies, power systems and generators according to project specifications."),
       },
@@ -89,10 +101,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     ],
   },
   maintenance: {
-    title: localize("صيانة وتشغيل المنشآت والمعدات في مصر", "Facility Maintenance & Operations in Egypt"),
+    title: localize("صيانة وتشغيل المنشآت وأنظمة المستشفيات في مصر", "Facility & Hospital Systems Maintenance in Egypt"),
     description: localize(
-      "أعمال الصيانة الوقائية والتصحيحية للمنشآت والأجهزة الطبية والمصاعد والتكييف والأنظمة الكهروميكانيكية في مصر مع مجموعة فري إم.",
-      "Facility operations and preventive and corrective maintenance in Egypt for medical equipment, elevators, HVAC and electromechanical systems."
+      "تقدم فري إم خدمات الصيانة الوقائية والعلاجية للأجهزة الطبية والأنظمة الكهروميكانيكية والمصاعد والتكييف في مصر. ناقش عقد صيانة لمنشأتك.",
+      "Explore facility management services in Egypt for hospital equipment, HVAC, elevators and electromechanical systems. Discuss a maintenance contract with Frey-M."
     ),
     overview: localize(
       "تغطي خدمات الصيانة والتشغيل أعمال المنشآت العامة والتجارية والسكنية، بما فيها الأنظمة الكهروميكانيكية والتجهيزات الطبية والمصاعد والتكييف. يساعد الفحص الفني وتحديد الحالة على اختيار أعمال الصيانة الوقائية أو التصحيحية بما يتناسب مع طبيعة الاستخدام واستمرارية التشغيل.",
@@ -105,6 +117,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     projectSlugs: ["autoclave", "icu", "elevators", "generator"],
     faqs: [
       {
+        q: localize("متى أحتاج إلى عقد صيانة دورية بدلًا من طلب إصلاح واحد؟", "When should I consider a maintenance contract instead of a single repair?"),
+        a: localize("لو تكررت الأعطال أو كان توقف الجهاز يعطّل العمل، يفيد جمع سجل الأعطال ومواعيد الفحص في خطة دورية. أما العطل المحدد فيمكن طلب معاينته بشكل مستقل.", "Recurring faults or costly downtime can justify scheduled inspections based on equipment history. For an isolated fault, request a separate assessment."),
+      },
+      {
         q: localize("ما الفرق بين الصيانة الوقائية والصيانة التصحيحية؟", "What's the difference between preventive and corrective maintenance?"),
         a: localize("الصيانة الوقائية هي أعمال دورية لتقليل احتمال الأعطال، بينما تتم الصيانة التصحيحية لمعالجة عطل أو خلل قائم. تقدم فري إم كلا النوعين وفق حالة الأنظمة ومتطلبات التشغيل.", "Preventive maintenance is scheduled work to reduce the likelihood of failures, while corrective maintenance addresses an existing fault. Frey-M provides both according to system condition and operational requirements."),
       },
@@ -115,10 +131,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     ],
   },
   interiors: {
-    title: localize("التصميم الداخلي والديكور والتشطيبات في المنوفية", "Interior Design & Finishing in Menoufia"),
+    title: localize("التشطيبات والتصميم الداخلي في المنوفية", "Interior Finishing & Design in Menoufia"),
     description: localize(
-      "تعرف على خدمات فري إم بالمنوفية في التصميم الداخلي وتشطيب الوحدات السكنية والمنشآت العامة، من اختيار الخامات إلى تنسيق الديكور والواجهات.",
-      "Explore interior design and finishing services from Frey-M in Menoufia, from material selection to interiors and façades for homes and public buildings."
+      "ناقش تشطيب شقتك أو مقر شركتك في المنوفية مع فري إم. حدّد المساحة وحالة الموقع والخامات المفضلة للحصول على عرض يناسب الأعمال المطلوبة.",
+      "Plan an apartment or office fit-out in Menoufia with Frey-M. Share the floor area, existing finishes and preferred materials to request a quote."
     ),
     overview: localize(
       "تراعي أعمال التصميم الداخلي والتشطيبات لدى فري إم الوظائف المطلوبة لكل مساحة، سواء كانت وحدة سكنية أو منشأة خدمية أو مبنى حكوميًا. وتشمل دراسة متطلبات الاستخدام واختيار الخامات والتشطيبات والتنسيق بين التصميم الداخلي والواجهات الخارجية بما يناسب المشروع.",
@@ -131,6 +147,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     projectSlugs: [],
     faqs: [
       {
+        q: localize("هل تكفي المساحة لتقدير تكلفة التشطيب؟", "Is floor area enough to estimate finishing costs?"),
+        a: localize("تختلف تكلفة مساحتين متساويتين حسب حالة الأسطح والخامات وأعمال الكهرباء والسباكة المطلوبة. أرفق صورًا حديثة وحدّد ما تريد الاحتفاظ به.", "Two spaces of equal size can need different surface preparation, materials, plumbing and electrical work. Include recent photos and specify what should stay."),
+      },
+      {
         q: localize("هل تشمل خدمات فري إم التصميم والتشطيبات والواجهات؟", "Do Frey-M services cover design, finishing and façades?"),
         a: localize("نعم، تشمل خدمات التصميم الداخلي والديكور لدى فري إم تشطيبات الوحدات السكنية، وتصميم المنشآت العامة، والتصميم الخارجي والواجهات.", "Yes. Frey-M's interior design and décor services cover residential finishing, public-space design, exteriors and façades."),
       },
@@ -141,10 +161,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     ],
   },
   landscape: {
-    title: localize("تنسيق الحدائق واللاندسكيب في مصر", "Landscaping & Green Space Development in Egypt"),
+    title: localize("تنسيق الحدائق وشبكات الري في مصر", "Landscaping & Irrigation Systems in Egypt"),
     description: localize(
-      "تخطيط الحدائق والمتنزهات وتطوير المساحات المفتوحة وأعمال اللاندسكيب والري ضمن خدمات مجموعة فري إم الهندسية في مصر.",
-      "Landscaping in Egypt, covering garden and park planning, irrigation and the development of open spaces for the built environment."
+      "خطط لتنسيق حديقة أو مساحة مفتوحة في مصر مع فري إم. تشمل الأعمال توزيع المساحات الخضراء والممرات وتخطيط الري وفق ظروف الموقع.",
+      "Plan a garden or public outdoor space in Egypt with Frey-M. Explore planting layouts, walkways and irrigation options suited to your site."
     ),
     overview: localize(
       "تهدف أعمال اللاندسكيب إلى تطوير مساحات خارجية تتناسب مع المباني المحيطة وطريقة استخدام الموقع. وتشمل خدمات فري إم تخطيط الحدائق العامة وتنسيق المساحات الخضراء وأعمال الري، مع مراعاة توزيع المسارات والمناطق المزروعة والخدمات اللازمة للمساحة المفتوحة.",
@@ -156,6 +176,10 @@ export const serviceDetails: Partial<Record<string, ServiceDetails>> = {
     ),
     projectSlugs: [],
     faqs: [
+      {
+        q: localize("ما الذي يؤثر في توزيع المساحات المزروعة والممرات؟", "What determines the layout of planting areas and paths?"),
+        a: localize("نبدأ بمداخل الموقع ومسارات الحركة ومناطق الشمس والظل. ويساعد تحديد مصدر المياه وموقعه على تنسيق شبكة الري مع أحواض الزراعة.", "Entrances, pedestrian routes and shade guide the layout. Knowing where water is available helps coordinate irrigation with planting beds."),
+      },
       {
         q: localize("ما الذي تتضمنه أعمال اللاندسكيب لدى فري إم؟", "What does landscaping by Frey-M include?"),
         a: localize("تشمل أعمال اللاندسكيب تخطيط الحدائق العامة وتنسيق المساحات الخضراء وأعمال الري وتطوير المساحات المفتوحة.", "Landscaping includes public garden planning, green-space development, irrigation and the improvement of open spaces."),

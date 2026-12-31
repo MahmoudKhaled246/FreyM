@@ -23,7 +23,7 @@ export function ServiceDetailPage({ slug, language }: { slug: string; language: 
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${url}#service`,
-    name: service.title[language],
+    name: detail.title[language],
     description: detail.description[language],
     url,
     serviceType: service.title[language],
@@ -86,6 +86,9 @@ export function ServiceDetailPage({ slug, language }: { slug: string; language: 
         <div className="container">
           <SectionHeading title={localize("خدمات أخرى وسابقة الأعمال", "Other services and experience")} />
           <ul className="related-service-links">
+            {slug === "maintenance" && (
+              <li><Link href="/news/critical-maintenance"><T value={localize("الصيانة الوقائية في المنشآت الحيوية", "Preventive maintenance in critical facilities")} /></Link></li>
+            )}
             {services.filter((item) => item.slug !== slug).map((item) => (
               <li key={item.slug}><Link href={`/services/${item.slug}`}><T value={item.title} /></Link></li>
             ))}

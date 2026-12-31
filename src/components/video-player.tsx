@@ -11,8 +11,6 @@ import {
 } from "lucide-react";
 import { usePreferences } from "@/components/preferences";
 
-const FALLBACK_DURATION = 10.005;
-
 function formatTime(value: number) {
   if (!Number.isFinite(value)) return "0:00";
   const minutes = Math.floor(value / 60);
@@ -20,14 +18,14 @@ function formatTime(value: number) {
   return `${minutes}:${seconds.toString().padStart(2, "0")}`;
 }
 
-export function VideoPlayer() {
+export function VideoPlayer({ poster }: { poster: string }) {
   const playerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const lastAudibleVolume = useRef(1);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(FALLBACK_DURATION);
+  const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(1);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const { language } = usePreferences();
@@ -86,7 +84,7 @@ export function VideoPlayer() {
 
     if (video.paused) {
       if (video.ended) video.currentTime = 0;
-      await video.play();
+      await video.play().catch(() => setIsPlaying(false));
     } else {
       video.pause();
     }
@@ -97,7 +95,7 @@ export function VideoPlayer() {
     if (!video) return;
 
     if (video.muted || video.volume === 0) {
-      const restoredVolume = Math.max(lastAudibleVolume.current, 0.5);
+      const restoredVolume = lastAudibleVolume.current;
       video.volume = restoredVolume;
       video.muted = false;
     } else {
@@ -125,10 +123,15 @@ export function VideoPlayer() {
   }
 
   async function toggleFullscreen() {
-    if (document.fullscreenElement) {
+    if (document.fullscreenElement === playerRef.current) {
       await document.exitFullscreen();
     } else if (playerRef.current?.requestFullscreen) {
       await playerRef.current.requestFullscreen();
+    } else {
+      const video = videoRef.current as HTMLVideoElement & {
+        webkitEnterFullscreen?: () => void;
+      };
+      video?.webkitEnterFullscreen?.();
     }
   }
 
@@ -141,7 +144,8 @@ export function VideoPlayer() {
         className="video-player-media"
         playsInline
         preload="metadata"
-          poster="/images/field/construction-crew.webp"
+        autoPlay
+        poster={poster}
         onClick={togglePlayback}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
@@ -161,7 +165,7 @@ export function VideoPlayer() {
           );
         }}
       >
-        <source src="/videos/frey-m-company-film.mp4" type="video/mp4" />
+        <source src="/videos/Main%20Video.mp4" type="video/mp4" />
       </video>
 
       {!isPlaying && (
@@ -198,9 +202,11 @@ export function VideoPlayer() {
           type="range"
           min={0}
           max={duration || 0}
-          step="0.05"
+          step="any"
+          disabled={!duration}
+          aria-valuetext={formatTime(currentTime)}
           value={Math.min(currentTime, duration || 0)}
-          onInput={(event) => seek(Number(event.currentTarget.value))}
+          onChange={(event) => seek(Number(event.currentTarget.value))}
           aria-label={labels.seek}
           style={{ "--video-progress": `${progress}%` } as React.CSSProperties}
         />
@@ -221,7 +227,7 @@ export function VideoPlayer() {
             max={1}
             step="0.01"
             value={isMuted ? 0 : volume}
-            onInput={(event) => changeVolume(Number(event.currentTarget.value))}
+            onChange={(event) => changeVolume(Number(event.currentTarget.value))}
             aria-label={labels.volume}
             style={
               {

@@ -14,7 +14,7 @@ export const siteConfig = {
   url: resolveSiteUrl(),
   email: common.email,
   phone: common.internationalPhone,
-  facebookUrl: "https://www.facebook.com/profile.php?id=61583630713422",
+  facebookUrl: "https://www.facebook.com/share/1Ewn9vwsQX/",
   linkedInUrl: "https://www.linkedin.com/company/frey-m-company-group/",
 } as const;
 
@@ -45,10 +45,10 @@ const pages: Record<string, PageSeo> = {
     image: "/images/field/foundation-site-a.webp",
   },
   "/about": {
-    title: { ar: "عن مجموعة فري إم للهندسة والمقاولات بالمنوفية", en: "About Our Engineering Group in Menoufia" },
+    title: { ar: "عن مجموعة فري إم ومؤسسها د. محمد حجاج", en: "About Frey-M Group and Founder Dr. Mohamed Haggag" },
     description: {
-      ar: "تعرف على قصة مجموعة فري إم للمقاولات والهندسة، رؤيتنا وقيمنا وخبرات فريق القيادة في تنفيذ المشروعات داخل مصر.",
-      en: "Meet the Frey-M leadership team and learn about the values and experience behind our engineering and contracting work in Egypt.",
+      ar: "تعرّف على مجموعة فري إم للمقاولات في بركة السبع بالمنوفية، واقرأ كلمة د. محمد حجاج، المؤسس والرئيس التنفيذي، عن رؤية الشركة وأعمالها في مصر.",
+      en: "Get to know Frey-M Group, a contractor based in Berket El Sabaa, Menoufia. Read a message from founder and CEO Dr. Mohamed Haggag about the company’s work in Egypt.",
     },
     image: "/images/field/building-exterior.webp",
   },
