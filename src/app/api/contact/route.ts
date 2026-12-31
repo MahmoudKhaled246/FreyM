@@ -133,6 +133,9 @@ export async function POST(request: Request) {
     host,
     port: 465,
     secure: true,
+    // The inline logo is supplied as a buffer. Never load message content from paths or URLs.
+    disableFileAccess: true,
+    disableUrlAccess: true,
     auth: { user, pass },
     dnsTimeout: 5000,
     connectionTimeout: 5000,
